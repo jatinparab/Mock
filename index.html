@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AskRIA Chat Mockup</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-frame" aria-label="AskRIA mockup">
+      <header class="app-bar">
+        <a class="brand" href="#" aria-label="AskRIA home">
+          <span class="brand-mark"></span>
+          <span>AskRIA</span>
+        </a>
+
+        <nav class="top-nav" aria-label="Primary navigation">
+          <button class="active" type="button" data-tab="chat">Chat</button>
+          <button type="button" data-tab="sources">Sources</button>
+          <button type="button" data-tab="admin">Admin</button>
+        </nav>
+
+        <div class="profile-switcher">
+          <button
+            class="profile"
+            id="profileButton"
+            type="button"
+            aria-label="Open profile menu"
+            aria-haspopup="true"
+            aria-expanded="false"
+          ></button>
+          <div class="profile-menu" id="profileMenu" role="menu" aria-label="Profile menu" hidden>
+            <p>Priya Gadkari</p>
+            <span>pgadkari@russellinvestments.com</span>
+            <button type="button" role="menuitem">Switch profile</button>
+            <button type="button" role="menuitem">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="chat" aria-label="Main chat">
+          <aside class="history" id="chatHistory" aria-label="Previous chats">
+            <div class="history-header">
+              <p>Previous chat</p>
+              <button
+                class="history-toggle"
+                id="historyToggle"
+                type="button"
+                aria-label="Collapse previous chats"
+                aria-expanded="true"
+                aria-controls="chatHistory"
+              >
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button class="new-chat" type="button" data-new-chat>
+              <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+              <span>New chat</span>
+            </button>
+            <div class="history-logo" aria-hidden="true">
+              <i class="fa-solid fa-comment"></i>
+            </div>
+            <div class="collapsed-actions" aria-label="Collapsed chat navigation">
+              <button class="collapsed-new" type="button" data-new-chat aria-label="New chat">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+              </button>
+              <button class="collapsed-search" type="button" aria-label="Search chats">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              </button>
+              <button class="collapsed-chat" type="button" aria-label="Previous chats">
+                <i class="fa-regular fa-comment" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" data-question="Am I eligible for parental leave as a new joiner?">Parental leave</button>
+            <button type="button" data-question="How soon do I need to submit an expense claim?">Expense claim</button>
+            <button type="button" data-question="What approvals do I need before booking business travel?">Travel policy</button>
+            <button type="button" data-question="What should I complete during onboarding?">Onboarding</button>
+          </aside>
+
+          <div class="chat-main">
+            <div class="chat-stream" id="chatStream" aria-live="polite">
+              <section class="empty-state" id="emptyState">
+                <span>AskRIA</span>
+                <h1>Ask a policy question.</h1>
+                <p>Searches HR policies and documents, then answers with citations.</p>
+                <div class="quick-prompts">
+                  <button type="button" data-question="Am I eligible for parental leave as a new joiner?">Parental leave eligibility</button>
+                  <button type="button" data-question="Can I claim relocation or travel expenses?">Expense rules</button>
+                  <button type="button" data-question="What should I complete during onboarding?">New joiner checklist</button>
+                </div>
+              </section>
+            </div>
+
+            <form class="composer" id="chatForm" aria-label="Ask a question">
+              <input
+                id="questionInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Ask about leave, benefits, expenses, travel, conduct, onboarding..."
+              />
+              <button type="submit" aria-label="Send">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
