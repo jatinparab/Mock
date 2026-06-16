@@ -15,7 +15,7 @@ let adminCharts = [];
 let reportInsightChart = null;
 const dashboardFilters = {
   region: "global",
-  businessUnit: "investment",
+  businessUnit: "all",
   time: "month",
   reportInsight: "attrition",
 };
@@ -67,6 +67,7 @@ const dashboardFilterOptions = {
     { value: "north-america", label: "North America" },
   ],
   businessUnit: [
+    { value: "all", label: "All business units" },
     { value: "investment", label: "Investment Division" },
     { value: "technology", label: "Global Technology" },
     { value: "solutions", label: "Global Solutions" },
@@ -167,12 +168,14 @@ const workforceMockData = {
 };
 
 const regionFactors = {
-  global: { volume: 1, attrition: 1, diversity: 0 },
-  emea: { volume: 0.72, attrition: 0.94, diversity: 2 },
-  india: { volume: 0.58, attrition: 0.88, diversity: 4 },
-  apac: { volume: 0.66, attrition: 1.05, diversity: 1 },
-  "north-america": { volume: 0.76, attrition: 1.08, diversity: -1 },
+  global: { volume: 1, attrition: 1 },
+  emea: { volume: 0.72, attrition: 0.94, womenOverride: 47 },
+  india: { volume: 0.58, attrition: 0.88, womenOverride: 61 },
+  apac: { volume: 0.66, attrition: 1.05, womenOverride: 54 },
+  "north-america": { volume: 0.76, attrition: 1.08, womenOverride: 20 },
 };
+
+const businessUnitKeys = Object.keys(workforceMockData);
 
 const adminUsers = [
   { id: "u-priya", name: "Priya Gadkari", email: "pgadkari@russellinvestments.com", role: "Admin", status: "Enabled", lastLogin: "Today, 10:42" },
@@ -1110,15 +1113,55 @@ function getSelectedMonthIndexes() {
   return monthLabels.map((_month, index) => index);
 }
 
+function getBusinessUnitDataset() {
+  if (dashboardFilters.businessUnit !== "all") {
+    return workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
+  }
+
+  const totals = businessUnitKeys.reduce(
+    (combined, key) => {
+      const unit = workforceMockData[key];
+      unit.headcount.forEach((value, index) => {
+        combined.headcount[index] += value;
+        combined.hires[index] += unit.hires[index];
+        combined.attritionWeight[index] += unit.attrition[index] * value;
+      });
+      combined.weightedWomen += unit.women * unit.headcount.at(-1);
+      combined.finalHeadcount += unit.headcount.at(-1);
+      combined.unansweredBase += unit.unansweredBase;
+      combined.queryBase += unit.queryBase;
+      return combined;
+    },
+    {
+      headcount: Array(monthLabels.length).fill(0),
+      hires: Array(monthLabels.length).fill(0),
+      attritionWeight: Array(monthLabels.length).fill(0),
+      weightedWomen: 0,
+      finalHeadcount: 0,
+      unansweredBase: 0,
+      queryBase: 0,
+    },
+  );
+
+  return {
+    headcount: totals.headcount,
+    hires: totals.hires,
+    attrition: totals.attritionWeight.map((value, index) => Number((value / Math.max(1, totals.headcount[index])).toFixed(1))),
+    women: Math.round(totals.weightedWomen / Math.max(1, totals.finalHeadcount)),
+    unansweredBase: totals.unansweredBase,
+    queryBase: totals.queryBase,
+  };
+}
+
 function getSelectedWorkforceData() {
-  const base = workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
+  const base = getBusinessUnitDataset();
   const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
   const indexes = getSelectedMonthIndexes();
 
   const headcount = indexes.map((index) => Math.round(base.headcount[index] * factor.volume));
   const hires = indexes.map((index) => Math.max(1, Math.round(base.hires[index] * factor.volume)));
   const attrition = indexes.map((index) => Number((base.attrition[index] * factor.attrition).toFixed(1)));
-  const women = Math.min(64, Math.max(32, Math.round(base.women + factor.diversity)));
+  const women = Math.min(75, Math.max(15, factor.womenOverride ?? base.women));
   const labels = indexes.map((index) => monthLabels[index]);
 
   return {
@@ -1150,7 +1193,7 @@ function renderWorkforceMetrics() {
 }
 
 function getFilteredFaqAnalytics() {
-  const base = workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
+  const base = getBusinessUnitDataset();
   const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
   const timeFactor = dashboardFilters.time === "month" ? 0.36 : dashboardFilters.time === "quarter" ? 0.62 : 1;
   const queryScale = (base.queryBase / 126) * factor.volume * timeFactor;
