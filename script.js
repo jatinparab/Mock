@@ -100,7 +100,7 @@ let adminCharts = [];
 let reportInsightChart = null;
 const dashboardFilters = {
   region: "global",
-  businessUnit: "investment",
+  businessUnit: "all",
   time: "month",
   reportInsight: "attrition",
 };
@@ -152,6 +152,7 @@ const dashboardFilterOptions = {
     { value: "north-america", label: "North America" },
   ],
   businessUnit: [
+    { value: "all", label: "All business units" },
     { value: "investment", label: "Investment Division" },
     { value: "technology", label: "Global Technology" },
     { value: "solutions", label: "Global Solutions" },
@@ -172,6 +173,8 @@ const dashboardFilterOptions = {
 };
 
 const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const quarterLabels = ["Q1 26", "Q2 26", "Q3 26", "Q4 26"];
+const yearLabels = ["2021", "2022", "2023", "2024", "2025", "2026"];
 
 const reportInsightConfig = {
   attrition: {
@@ -252,12 +255,14 @@ const workforceMockData = {
 };
 
 const regionFactors = {
-  global: { volume: 1, attrition: 1, diversity: 0 },
-  emea: { volume: 0.72, attrition: 0.94, diversity: 2 },
-  india: { volume: 0.58, attrition: 0.88, diversity: 4 },
-  apac: { volume: 0.66, attrition: 1.05, diversity: 1 },
-  "north-america": { volume: 0.76, attrition: 1.08, diversity: -1 },
+  global: { volume: 1, attrition: 1 },
+  emea: { volume: 0.72, attrition: 0.94, womenOverride: 47 },
+  india: { volume: 0.58, attrition: 0.88, womenOverride: 61 },
+  apac: { volume: 0.66, attrition: 1.05, womenOverride: 54 },
+  "north-america": { volume: 0.76, attrition: 1.08, womenOverride: 20 },
 };
+
+const businessUnitKeys = Object.keys(workforceMockData);
 
 const adminUsers = [
   { id: "u-priya", name: "Priya Gadkari", email: "pgadkari@russellinvestments.com", role: "Admin", status: "Enabled", lastLogin: "Today, 10:42" },
@@ -773,29 +778,6 @@ function renderDashboards() {
             </div>
           </div>
 
-          <section class="stats-grid" aria-label="HR analytics stats">
-            <article>
-              <span>Queries answered</span>
-              <strong>450</strong>
-              <small>+18% this week</small>
-            </article>
-            <article>
-              <span>Unanswered</span>
-              <strong>32</strong>
-              <small>6.6% needs review</small>
-            </article>
-            <article>
-              <span>Source files</span>
-              <strong>${documents.length}</strong>
-              <small>${documents.filter((doc) => doc.status === "Published").length} published</small>
-            </article>
-            <article>
-              <span>Freshness</span>
-              <strong>${documents.filter((doc) => doc.freshness === "Current").length}/${documents.length}</strong>
-              <small>current documents</small>
-            </article>
-          </section>
-
           <section class="dashboard-filter-panel" aria-label="Workforce report filters">
             ${renderDashboardFilter("region", "Region")}
             ${renderDashboardFilter("businessUnit", "Business Unit")}
@@ -824,6 +806,30 @@ function renderDashboards() {
                   <canvas id="reportInsightChart" aria-label="Selected workforce report chart" role="img"></canvas>
                 </div>
               </div>
+            </article>
+          </section>
+
+          <div class="admin-hero">
+            <div>
+              <h1>AskRIA Analytics</h1>
+            </div>
+          </div>
+
+          <section class="stats-grid" aria-label="HR analytics stats">
+            <article>
+              <span>Queries answered</span>
+              <strong>450</strong>
+              <small>+18% this week</small>
+            </article>
+            <article>
+              <span>Unanswered</span>
+              <strong>32</strong>
+              <small>6.6% needs review</small>
+            </article>
+            <article>
+              <span>Source files</span>
+              <strong>${documents.length}</strong>
+              <small>${documents.filter((doc) => doc.status === "Published").length} published</small>
             </article>
           </section>
 
@@ -1126,22 +1132,104 @@ function renderEscalationItem(item) {
   `;
 }
 
-function getSelectedMonthIndexes() {
-  if (dashboardFilters.time === "month") return [4];
-  if (dashboardFilters.time === "quarter") return [0, 1, 2];
-  return monthLabels.map((_month, index) => index);
+function getBusinessUnitDataset() {
+  if (dashboardFilters.businessUnit !== "all") {
+    return workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
+  }
+
+  const totals = businessUnitKeys.reduce(
+    (combined, key) => {
+      const unit = workforceMockData[key];
+      unit.headcount.forEach((value, index) => {
+        combined.headcount[index] += value;
+        combined.hires[index] += unit.hires[index];
+        combined.attritionWeight[index] += unit.attrition[index] * value;
+      });
+      combined.weightedWomen += unit.women * unit.headcount.at(-1);
+      combined.finalHeadcount += unit.headcount.at(-1);
+      combined.unansweredBase += unit.unansweredBase;
+      combined.queryBase += unit.queryBase;
+      return combined;
+    },
+    {
+      headcount: Array(monthLabels.length).fill(0),
+      hires: Array(monthLabels.length).fill(0),
+      attritionWeight: Array(monthLabels.length).fill(0),
+      weightedWomen: 0,
+      finalHeadcount: 0,
+      unansweredBase: 0,
+      queryBase: 0,
+    },
+  );
+
+  return {
+    headcount: totals.headcount,
+    hires: totals.hires,
+    attrition: totals.attritionWeight.map((value, index) => Number((value / Math.max(1, totals.headcount[index])).toFixed(1))),
+    women: Math.round(totals.weightedWomen / Math.max(1, totals.finalHeadcount)),
+    unansweredBase: totals.unansweredBase,
+    queryBase: totals.queryBase,
+  };
+}
+
+function average(values) {
+  return values.reduce((sum, value) => sum + value, 0) / Math.max(1, values.length);
+}
+
+function getQuarterlySeries(base, factor) {
+  return quarterLabels.map((label, quarterIndex) => {
+    const start = quarterIndex * 3;
+    const monthIndexes = [start, start + 1, start + 2];
+    const quarterHeadcount = Math.round(base.headcount[monthIndexes.at(-1)] * factor.volume);
+    const quarterHires = monthIndexes.reduce((sum, index) => sum + Math.max(1, Math.round(base.hires[index] * factor.volume)), 0);
+    const quarterAttrition = Number((average(monthIndexes.map((index) => base.attrition[index])) * factor.attrition).toFixed(1));
+
+    return {
+      label,
+      headcount: quarterHeadcount,
+      hires: quarterHires,
+      attrition: quarterAttrition,
+    };
+  });
+}
+
+function getAnnualSeries(base, factor) {
+  const closingHeadcount = base.headcount.at(-1);
+  const annualHires = base.hires.reduce((sum, value) => sum + value, 0);
+  const averageAttrition = average(base.attrition);
+  const headcountGrowth = [0.72, 0.78, 0.84, 0.9, 0.96, 1];
+  const hiresGrowth = [0.62, 0.7, 0.78, 0.9, 1.08, 1.18];
+  const attritionShift = [-1.1, -0.4, 0.5, 1.2, 0.4, 0];
+
+  return yearLabels.map((label, index) => ({
+    label,
+    headcount: Math.round(closingHeadcount * headcountGrowth[index] * factor.volume),
+    hires: Math.max(1, Math.round(annualHires * hiresGrowth[index] * factor.volume)),
+    attrition: Number(Math.max(0.8, averageAttrition * factor.attrition + attritionShift[index]).toFixed(1)),
+  }));
 }
 
 function getSelectedWorkforceData() {
-  const base = workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
+  const base = getBusinessUnitDataset();
   const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
-  const indexes = getSelectedMonthIndexes();
+  const monthlySeries = monthLabels.map((label, index) => ({
+    label,
+    headcount: Math.round(base.headcount[index] * factor.volume),
+    hires: Math.max(1, Math.round(base.hires[index] * factor.volume)),
+    attrition: Number((base.attrition[index] * factor.attrition).toFixed(1)),
+  }));
+  const series =
+    dashboardFilters.time === "quarter"
+      ? getQuarterlySeries(base, factor)
+      : dashboardFilters.time === "year"
+        ? getAnnualSeries(base, factor)
+        : monthlySeries;
 
-  const headcount = indexes.map((index) => Math.round(base.headcount[index] * factor.volume));
-  const hires = indexes.map((index) => Math.max(1, Math.round(base.hires[index] * factor.volume)));
-  const attrition = indexes.map((index) => Number((base.attrition[index] * factor.attrition).toFixed(1)));
-  const women = Math.min(64, Math.max(32, Math.round(base.women + factor.diversity)));
-  const labels = indexes.map((index) => monthLabels[index]);
+  const women = Math.min(75, Math.max(15, factor.womenOverride ?? base.women));
+  const labels = series.map((item) => item.label);
+  const headcount = series.map((item) => item.headcount);
+  const hires = series.map((item) => item.hires);
+  const attrition = series.map((item) => item.attrition);
 
   return {
     labels,
@@ -1172,7 +1260,7 @@ function renderWorkforceMetrics() {
 }
 
 function getFilteredFaqAnalytics() {
-  const base = workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
+  const base = getBusinessUnitDataset();
   const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
   const timeFactor = dashboardFilters.time === "month" ? 0.36 : dashboardFilters.time === "quarter" ? 0.62 : 1;
   const queryScale = (base.queryBase / 126) * factor.volume * timeFactor;
@@ -1638,6 +1726,77 @@ function openDocumentPreview(sourceDocument) {
   });
 }
 
+function closeActiveModal() {
+  const existing = window.document.querySelector(".modal-backdrop");
+  if (existing) existing.remove();
+}
+
+function openPoshIncidentDialog() {
+  closeActiveModal();
+
+  const modal = window.document.createElement("section");
+  modal.className = "modal-backdrop";
+  modal.innerHTML = `
+    <div class="document-modal incident-modal" role="dialog" aria-modal="true" aria-labelledby="poshIncidentTitle">
+      <header>
+        <div>
+          <span>Confidential report</span>
+          <h2 id="poshIncidentTitle">Report POSH incident</h2>
+        </div>
+        <button type="button" data-modal-close aria-label="Close incident report">Close</button>
+      </header>
+      <form class="incident-form" id="poshIncidentForm">
+        <p>
+          Share only what you are comfortable documenting right now. This report will be routed to the POSH contact shown below.
+        </p>
+        <label>
+          <span>Incident narrative</span>
+          <textarea
+            id="poshIncidentNarrative"
+            required
+            rows="8"
+            placeholder="Describe what happened, when it happened, who was involved, and any immediate support needed."
+          ></textarea>
+        </label>
+        <p class="incident-routing">Route: Indiaposh@russellinvestments.com</p>
+        <div class="incident-actions">
+          <button type="button" data-modal-close>Cancel</button>
+          <button type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  window.document.body.append(modal);
+  const form = modal.querySelector("#poshIncidentForm");
+  const textarea = modal.querySelector("#poshIncidentNarrative");
+  textarea.focus();
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal || event.target.closest("[data-modal-close]")) {
+      modal.remove();
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!textarea.value.trim()) {
+      textarea.focus();
+      return;
+    }
+
+    modal.querySelector(".incident-modal").innerHTML = `
+      <div class="incident-confirmation" role="status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <h2>Email sent to Indiaposh@russellinvestments.com</h2>
+        <p>Your report has been routed to the POSH contact. If there is any immediate safety concern, contact local emergency support or your HR partner directly.</p>
+        <button type="button" data-modal-close>Close</button>
+      </div>
+    `;
+    modal.querySelector("[data-modal-close]").focus();
+  });
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   askQuestion(input.value);
@@ -1659,6 +1818,8 @@ document.querySelectorAll("[data-new-chat]").forEach((button) => {
     input.focus();
   });
 });
+
+document.querySelector(".incident-action").addEventListener("click", openPoshIncidentDialog);
 
 historyToggle.addEventListener("click", () => {
   const collapsed = chatPanel.classList.toggle("history-collapsed");
