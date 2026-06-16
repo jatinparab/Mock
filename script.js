@@ -772,11 +772,6 @@ function renderDashboards() {
               <strong>${documents.length}</strong>
               <small>${documents.filter((doc) => doc.status === "Published").length} published</small>
             </article>
-            <article>
-              <span>Freshness</span>
-              <strong>${documents.filter((doc) => doc.freshness === "Current").length}/${documents.length}</strong>
-              <small>current documents</small>
-            </article>
           </section>
 
           <section class="dashboard-filter-panel" aria-label="Workforce report filters">
