@@ -12,15 +12,24 @@
   </head>
   <body>
     <main class="app-frame" aria-label="AskRIA mockup">
-      <header class="app-bar">
-        <a class="brand" href="#" aria-label="AskRIA home">
-          <span class="brand-mark"></span>
-          <span>AskRIA</span>
+      <header class="app-bar" >
+        <a class="brand" href="#" aria-label="RIA by Russell Investments home">
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <span class="brand-primary">RIA</span>
+          <img
+            class="brand-parent"
+            src="assets/russell-investments-logo.svg"
+            alt="by Russell Investments"
+            style="width: 130px; height: auto;"
+          />
+          </div>
+          
         </a>
 
         <nav class="top-nav" aria-label="Primary navigation">
-          <button class="active" type="button" data-tab="chat">Chat</button>
+          <button class="active" type="button" data-tab="chat">AskRIA</button>
           <button type="button" data-tab="sources">Sources</button>
+          <button type="button" data-tab="dashboards">Dashboards</button>
           <button type="button" data-tab="admin">Admin</button>
         </nav>
 
@@ -80,13 +89,14 @@
             <button type="button" data-question="How soon do I need to submit an expense claim?">Expense claim</button>
             <button type="button" data-question="What approvals do I need before booking business travel?">Travel policy</button>
             <button type="button" data-question="What should I complete during onboarding?">Onboarding</button>
+            <button class="incident-action" type="button">Report POSH Incident</button>
           </aside>
 
           <div class="chat-main">
             <div class="chat-stream" id="chatStream" aria-live="polite">
               <section class="empty-state" id="emptyState">
-                <span>AskRIA</span>
-                <h1>Ask a policy question.</h1>
+                <h1>Hi Priya</h1>
+                <h2 style="margin-top: 20px;">How can I help you today?</h2>
                 <p>Searches HR policies and documents, then answers with citations.</p>
                 <div class="quick-prompts">
                   <button type="button" data-question="Am I eligible for parental leave as a new joiner?">Parental leave eligibility</button>
