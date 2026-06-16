@@ -756,24 +756,6 @@ function renderDashboards() {
             </div>
           </div>
 
-          <section class="stats-grid" aria-label="HR analytics stats">
-            <article>
-              <span>Queries answered</span>
-              <strong>450</strong>
-              <small>+18% this week</small>
-            </article>
-            <article>
-              <span>Unanswered</span>
-              <strong>32</strong>
-              <small>6.6% needs review</small>
-            </article>
-            <article>
-              <span>Source files</span>
-              <strong>${documents.length}</strong>
-              <small>${documents.filter((doc) => doc.status === "Published").length} published</small>
-            </article>
-          </section>
-
           <section class="dashboard-filter-panel" aria-label="Workforce report filters">
             ${renderDashboardFilter("region", "Region")}
             ${renderDashboardFilter("businessUnit", "Business Unit")}
@@ -802,6 +784,24 @@ function renderDashboards() {
                   <canvas id="reportInsightChart" aria-label="Selected workforce report chart" role="img"></canvas>
                 </div>
               </div>
+            </article>
+          </section>
+
+          <section class="stats-grid" aria-label="HR analytics stats">
+            <article>
+              <span>Queries answered</span>
+              <strong>450</strong>
+              <small>+18% this week</small>
+            </article>
+            <article>
+              <span>Unanswered</span>
+              <strong>32</strong>
+              <small>6.6% needs review</small>
+            </article>
+            <article>
+              <span>Source files</span>
+              <strong>${documents.length}</strong>
+              <small>${documents.filter((doc) => doc.status === "Published").length} published</small>
             </article>
           </section>
 
