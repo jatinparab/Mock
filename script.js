@@ -1,86 +1,143 @@
 const policies = [
-  {
-    id: "parental",
-    keywords: ["parental", "maternity", "paternity", "caregiver", "adoption", "child"],
-    answer:
-      "Eligibility depends on your employee category, continuous service period, and whether you are applying as the primary or secondary caregiver.",
-    steps: [
-      "Confirm your employment category.",
-      "Check the minimum continuous service period in the policy.",
-      "Review the notice period and supporting documents before applying.",
-    ],
-    citations: ["Parental Leave Policy, sec. 2.1", "Benefits Guide, p. 14"],
-    checklist: {
-      title: "Parental leave checklist",
-      items: ["Eligible employee type", "Service period met", "Caregiver type selected", "Leave dates ready"],
-    },
-  },
-  {
-    id: "expense",
-    keywords: ["expense", "claim", "reimbursement", "relocation", "receipt", "invoice"],
-    answer:
-      "Expense claims should be submitted with valid receipts, business purpose, and manager approval within the policy window.",
-    steps: [
-      "Attach itemized receipts or invoices.",
-      "Add the business purpose for each claim.",
-      "Submit the claim before the reimbursement deadline.",
-    ],
-    citations: ["Expense Reimbursement Policy, sec. 3", "Travel and Expense Guide, p. 9"],
-    checklist: {
-      title: "Expense claim checklist",
-      items: ["Receipt attached", "Business purpose added", "Manager approval available", "Submitted within policy window"],
-    },
-  },
-  {
-    id: "travel",
-    keywords: ["travel", "flight", "hotel", "booking", "trip", "visa"],
-    answer:
-      "Business travel usually requires pre-approval, policy-compliant booking, and expense submission after the trip.",
-    steps: [
-      "Get manager approval before booking.",
-      "Use preferred booking channels where required.",
-      "Keep receipts for reimbursable expenses.",
-    ],
-    citations: ["Business Travel Policy, sec. 1.2", "Expense Reimbursement Policy, sec. 5"],
-    checklist: {
-      title: "Travel readiness checklist",
-      items: ["Manager approval received", "Policy-compliant booking", "Travel dates confirmed", "Receipts will be retained"],
-    },
-  },
-  {
-    id: "onboarding",
-    keywords: ["onboarding", "new joiner", "joiner", "probation", "first week", "orientation"],
-    answer:
-      "New joiners should complete required onboarding tasks, review key policies, and confirm access to HR and workplace systems.",
-    steps: [
-      "Complete identity, payroll, and mandatory training tasks.",
-      "Review the handbook and conduct policy.",
-      "Confirm benefits enrollment timelines with HR.",
-    ],
-    citations: ["New Joiner Handbook, p. 4", "Code of Conduct, sec. 1"],
-    checklist: {
-      title: "New joiner checklist",
-      items: ["HR profile completed", "Mandatory training started", "Policies reviewed", "Benefits timeline checked"],
-    },
-  },
-  {
-    id: "conduct",
-    keywords: ["conduct", "ethics", "conflict", "harassment", "discipline", "complaint"],
-    answer:
-      "Conduct questions should be checked against the Code of Conduct and, where sensitive, verified with HR before taking action.",
-    steps: [
-      "Identify the relevant conduct category.",
-      "Review the reporting or disclosure process.",
-      "Contact HR if the situation involves a sensitive or urgent concern.",
-    ],
-    citations: ["Code of Conduct, sec. 2", "Workplace Behaviour Policy, sec. 4"],
-  },
+	{
+		id: "parental",
+		keywords: [
+			"parental",
+			"maternity",
+			"paternity",
+			"caregiver",
+			"adoption",
+			"child",
+		],
+		answer:
+			"Eligibility depends on your employee category, continuous service period, and whether you are applying as the primary or secondary caregiver.",
+		steps: [
+			"Confirm your employment category.",
+			"Check the minimum continuous service period in the policy.",
+			"Review the notice period and supporting documents before applying.",
+		],
+		citations: ["Parental Leave Policy, sec. 2.1", "Benefits Guide, p. 14"],
+		checklist: {
+			title: "Parental leave checklist",
+			items: [
+				"Eligible employee type",
+				"Service period met",
+				"Caregiver type selected",
+				"Leave dates ready",
+			],
+		},
+	},
+	{
+		id: "expense",
+		keywords: [
+			"expense",
+			"claim",
+			"reimbursement",
+			"relocation",
+			"receipt",
+			"invoice",
+		],
+		answer:
+			"Expense claims should be submitted with valid receipts, business purpose, and manager approval within the policy window.",
+		steps: [
+			"Attach itemized receipts or invoices.",
+			"Add the business purpose for each claim.",
+			"Submit the claim before the reimbursement deadline.",
+		],
+		citations: [
+			"Expense Reimbursement Policy, sec. 3",
+			"Travel and Expense Guide, p. 9",
+		],
+		checklist: {
+			title: "Expense claim checklist",
+			items: [
+				"Receipt attached",
+				"Business purpose added",
+				"Manager approval available",
+				"Submitted within policy window",
+			],
+		},
+	},
+	{
+		id: "travel",
+		keywords: ["travel", "flight", "hotel", "booking", "trip", "visa"],
+		answer:
+			"Business travel usually requires pre-approval, policy-compliant booking, and expense submission after the trip.",
+		steps: [
+			"Get manager approval before booking.",
+			"Use preferred booking channels where required.",
+			"Keep receipts for reimbursable expenses.",
+		],
+		citations: [
+			"Business Travel Policy, sec. 1.2",
+			"Expense Reimbursement Policy, sec. 5",
+		],
+		checklist: {
+			title: "Travel readiness checklist",
+			items: [
+				"Manager approval received",
+				"Policy-compliant booking",
+				"Travel dates confirmed",
+				"Receipts will be retained",
+			],
+		},
+	},
+	{
+		id: "onboarding",
+		keywords: [
+			"onboarding",
+			"new joiner",
+			"joiner",
+			"probation",
+			"first week",
+			"orientation",
+		],
+		answer:
+			"New joiners should complete required onboarding tasks, review key policies, and confirm access to HR and workplace systems.",
+		steps: [
+			"Complete identity, payroll, and mandatory training tasks.",
+			"Review the handbook and conduct policy.",
+			"Confirm benefits enrollment timelines with HR.",
+		],
+		citations: ["New Joiner Handbook, p. 4", "Code of Conduct, sec. 1"],
+		checklist: {
+			title: "New joiner checklist",
+			items: [
+				"HR profile completed",
+				"Mandatory training started",
+				"Policies reviewed",
+				"Benefits timeline checked",
+			],
+		},
+	},
+	{
+		id: "conduct",
+		keywords: [
+			"conduct",
+			"ethics",
+			"conflict",
+			"harassment",
+			"discipline",
+			"complaint",
+		],
+		answer:
+			"Conduct questions should be checked against the Code of Conduct and, where sensitive, verified with HR before taking action.",
+		steps: [
+			"Identify the relevant conduct category.",
+			"Review the reporting or disclosure process.",
+			"Contact HR if the situation involves a sensitive or urgent concern.",
+		],
+		citations: [
+			"Code of Conduct, sec. 2",
+			"Workplace Behaviour Policy, sec. 4",
+		],
+	},
 ];
 
 const fallback = {
-  answer:
-    "I could not find a strong policy-backed answer in the mock document set. Please reach out to your HRBP or email the HR Service Centre for a confirmed answer.",
-  citations: ["No high-confidence policy match"],
+	answer:
+		"I could not find a strong policy-backed answer in the mock document set. Please reach out to your HRBP or email the HR Service Centre for a confirmed answer.",
+	citations: ["No high-confidence policy match"],
 };
 
 const chatStream = document.querySelector("#chatStream");
@@ -94,481 +151,587 @@ const chatPanel = document.querySelector(".chat");
 const workspace = document.querySelector(".workspace");
 const historyToggle = document.querySelector("#historyToggle");
 
-let activeDocumentId = "parental-leave";
+const activeDocumentId = "parental-leave";
 let dashboardAssistantCollapsed = false;
 let adminCharts = [];
 let reportInsightChart = null;
 const dashboardFilters = {
-  region: "global",
-  businessUnit: "all",
-  time: "month",
-  reportInsight: "attrition",
+	region: "global",
+	businessUnit: "all",
+	time: "month",
+	reportInsight: "attrition",
 };
 const faqAnalytics = [
-  {
-    question: "Am I eligible for parental leave?",
-    asked: 126,
-    frequency: "28%",
-    answered: 119,
-    unanswered: 7,
-    trend: "+14%",
-    source: "Parental Leave Policy",
-  },
-  {
-    question: "How long do I have to submit expenses?",
-    asked: 94,
-    frequency: "21%",
-    answered: 87,
-    unanswered: 7,
-    trend: "+8%",
-    source: "Expense Reimbursement Policy",
-  },
-  {
-    question: "What approvals are needed for business travel?",
-    asked: 73,
-    frequency: "16%",
-    answered: 66,
-    unanswered: 7,
-    trend: "+5%",
-    source: "Business Travel Policy",
-  },
-  {
-    question: "What should I complete during onboarding?",
-    asked: 61,
-    frequency: "14%",
-    answered: 59,
-    unanswered: 2,
-    trend: "-3%",
-    source: "New Joiner Handbook",
-  },
+	{
+		question: "Am I eligible for parental leave?",
+		asked: 126,
+		frequency: "28%",
+		answered: 119,
+		unanswered: 7,
+		trend: "+14%",
+		source: "Parental Leave Policy",
+	},
+	{
+		question: "How long do I have to submit expenses?",
+		asked: 94,
+		frequency: "21%",
+		answered: 87,
+		unanswered: 7,
+		trend: "+8%",
+		source: "Expense Reimbursement Policy",
+	},
+	{
+		question: "What approvals are needed for business travel?",
+		asked: 73,
+		frequency: "16%",
+		answered: 66,
+		unanswered: 7,
+		trend: "+5%",
+		source: "Business Travel Policy",
+	},
+	{
+		question: "What should I complete during onboarding?",
+		asked: 61,
+		frequency: "14%",
+		answered: 59,
+		unanswered: 2,
+		trend: "-3%",
+		source: "New Joiner Handbook",
+	},
 ];
 
 const dashboardFilterOptions = {
-  region: [
-    { value: "global", label: "Global" },
-    { value: "emea", label: "EMEA" },
-    { value: "india", label: "India" },
-    { value: "apac", label: "APAC" },
-    { value: "north-america", label: "North America" },
-  ],
-  businessUnit: [
-    { value: "all", label: "All business units" },
-    { value: "investment", label: "Investment Division" },
-    { value: "technology", label: "Global Technology" },
-    { value: "solutions", label: "Global Solutions" },
-    { value: "gtm", label: "GTM" },
-    { value: "hr", label: "Global Human Resources" },
-  ],
-  time: [
-    { value: "month", label: "Monthly" },
-    { value: "quarter", label: "Quarterly" },
-    { value: "year", label: "Yearly" },
-  ],
-  reportInsight: [
-    { value: "attrition", label: "Attrition Analysis" },
-    { value: "gender", label: "Gender Diversity" },
-    { value: "headcount", label: "Total headcount" },
-    { value: "hires", label: "New hires" },
-  ],
+	region: [
+		{ value: "global", label: "Global" },
+		{ value: "emea", label: "EMEA" },
+		{ value: "india", label: "India" },
+		{ value: "apac", label: "APAC" },
+		{ value: "north-america", label: "North America" },
+	],
+	businessUnit: [
+		{ value: "all", label: "All business units" },
+		{ value: "investment", label: "Investment Division" },
+		{ value: "technology", label: "Global Technology" },
+		{ value: "solutions", label: "Global Solutions" },
+		{ value: "gtm", label: "GTM" },
+		{ value: "hr", label: "Global Human Resources" },
+	],
+	time: [
+		{ value: "month", label: "Monthly" },
+		{ value: "quarter", label: "Quarterly" },
+		{ value: "year", label: "Yearly" },
+	],
+	reportInsight: [
+		{ value: "attrition", label: "Attrition Analysis" },
+		{ value: "gender", label: "Gender Diversity" },
+		{ value: "headcount", label: "Total headcount" },
+		{ value: "hires", label: "New hires" },
+	],
 };
 
-const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const monthLabels = [
+	"Jan",
+	"Feb",
+	"Mar",
+	"Apr",
+	"May",
+	"Jun",
+	"Jul",
+	"Aug",
+	"Sep",
+	"Oct",
+	"Nov",
+	"Dec",
+];
 const quarterLabels = ["Q1 26", "Q2 26", "Q3 26", "Q4 26"];
 const yearLabels = ["2021", "2022", "2023", "2024", "2025", "2026"];
 
 const reportInsightConfig = {
-  attrition: {
-    title: "Attrition Analysis",
-    chartType: "bar",
-    chartLabel: "Attrition rate",
-    summary: "Attrition rate for the selected reporting scope.",
-    metric: "attrition",
-    suffix: "%",
-  },
-  gender: {
-    title: "Gender Diversity",
-    chartType: "pie",
-    chartLabel: "Employees",
-    summary: "Workforce composition by gender representation.",
-    metric: "gender",
-    suffix: "%",
-  },
-  headcount: {
-    title: "Total headcount",
-    chartType: "line",
-    chartLabel: "Employees",
-    summary: "Headcount trend across the selected reporting period.",
-    metric: "headcount",
-    suffix: "",
-  },
-  hires: {
-    title: "New hires",
-    chartType: "bar",
-    chartLabel: "New hires",
-    summary: "New hire volume for the selected reporting period.",
-    metric: "hires",
-    suffix: "",
-  },
+	attrition: {
+		title: "Attrition Analysis",
+		chartType: "bar",
+		chartLabel: "Attrition rate",
+		summary: "Attrition rate for the selected reporting scope.",
+		metric: "attrition",
+		suffix: "%",
+	},
+	gender: {
+		title: "Gender Diversity",
+		chartType: "pie",
+		chartLabel: "Employees",
+		summary: "Workforce composition by gender representation.",
+		metric: "gender",
+		suffix: "%",
+	},
+	headcount: {
+		title: "Total headcount",
+		chartType: "line",
+		chartLabel: "Employees",
+		summary: "Headcount trend across the selected reporting period.",
+		metric: "headcount",
+		suffix: "",
+	},
+	hires: {
+		title: "New hires",
+		chartType: "bar",
+		chartLabel: "New hires",
+		summary: "New hire volume for the selected reporting period.",
+		metric: "hires",
+		suffix: "",
+	},
 };
 
 const workforceMockData = {
-  investment: {
-    headcount: [312, 316, 319, 323, 328, 331, 334, 338, 342, 345, 349, 352],
-    hires: [6, 8, 7, 9, 11, 10, 8, 9, 12, 10, 9, 11],
-    attrition: [5.8, 6.1, 6.4, 6.2, 6.9, 6.6, 6.4, 6.8, 7.1, 6.9, 6.7, 6.5],
-    women: 42,
-    unansweredBase: 6,
-    queryBase: 126,
-  },
-  technology: {
-    headcount: [256, 262, 268, 274, 281, 288, 294, 301, 309, 315, 321, 328],
-    hires: [10, 12, 11, 13, 15, 14, 13, 15, 16, 14, 13, 15],
-    attrition: [7.2, 7.4, 7.8, 7.5, 8.1, 8.3, 8.0, 8.4, 8.6, 8.2, 8.0, 7.9],
-    women: 38,
-    unansweredBase: 8,
-    queryBase: 118,
-  },
-  solutions: {
-    headcount: [221, 224, 228, 231, 235, 238, 241, 244, 247, 251, 254, 258],
-    hires: [5, 7, 6, 7, 9, 8, 7, 7, 9, 8, 7, 8],
-    attrition: [6.6, 6.8, 7.0, 6.9, 7.3, 7.1, 7.0, 7.2, 7.5, 7.3, 7.1, 6.9],
-    women: 45,
-    unansweredBase: 5,
-    queryBase: 94,
-  },
-  gtm: {
-    headcount: [188, 190, 193, 196, 201, 204, 208, 212, 216, 219, 222, 226],
-    hires: [7, 8, 8, 9, 12, 11, 10, 11, 12, 10, 9, 11],
-    attrition: [8.0, 8.3, 8.7, 8.4, 9.1, 8.8, 8.6, 8.9, 9.4, 9.0, 8.7, 8.5],
-    women: 49,
-    unansweredBase: 7,
-    queryBase: 102,
-  },
-  hr: {
-    headcount: [84, 85, 86, 88, 89, 90, 91, 92, 94, 95, 96, 98],
-    hires: [2, 2, 2, 3, 3, 2, 2, 3, 3, 3, 2, 3],
-    attrition: [4.8, 5.0, 5.1, 4.9, 5.4, 5.2, 5.0, 5.3, 5.5, 5.2, 5.1, 4.9],
-    women: 58,
-    unansweredBase: 3,
-    queryBase: 72,
-  },
+	investment: {
+		headcount: [312, 316, 319, 323, 328, 331, 334, 338, 342, 345, 349, 352],
+		hires: [6, 8, 7, 9, 11, 10, 8, 9, 12, 10, 9, 11],
+		attrition: [5.8, 6.1, 6.4, 6.2, 6.9, 6.6, 6.4, 6.8, 7.1, 6.9, 6.7, 6.5],
+		women: 42,
+		unansweredBase: 6,
+		queryBase: 126,
+	},
+	technology: {
+		headcount: [256, 262, 268, 274, 281, 288, 294, 301, 309, 315, 321, 328],
+		hires: [10, 12, 11, 13, 15, 14, 13, 15, 16, 14, 13, 15],
+		attrition: [7.2, 7.4, 7.8, 7.5, 8.1, 8.3, 8.0, 8.4, 8.6, 8.2, 8.0, 7.9],
+		women: 38,
+		unansweredBase: 8,
+		queryBase: 118,
+	},
+	solutions: {
+		headcount: [221, 224, 228, 231, 235, 238, 241, 244, 247, 251, 254, 258],
+		hires: [5, 7, 6, 7, 9, 8, 7, 7, 9, 8, 7, 8],
+		attrition: [6.6, 6.8, 7.0, 6.9, 7.3, 7.1, 7.0, 7.2, 7.5, 7.3, 7.1, 6.9],
+		women: 45,
+		unansweredBase: 5,
+		queryBase: 94,
+	},
+	gtm: {
+		headcount: [188, 190, 193, 196, 201, 204, 208, 212, 216, 219, 222, 226],
+		hires: [7, 8, 8, 9, 12, 11, 10, 11, 12, 10, 9, 11],
+		attrition: [8.0, 8.3, 8.7, 8.4, 9.1, 8.8, 8.6, 8.9, 9.4, 9.0, 8.7, 8.5],
+		women: 49,
+		unansweredBase: 7,
+		queryBase: 102,
+	},
+	hr: {
+		headcount: [84, 85, 86, 88, 89, 90, 91, 92, 94, 95, 96, 98],
+		hires: [2, 2, 2, 3, 3, 2, 2, 3, 3, 3, 2, 3],
+		attrition: [4.8, 5.0, 5.1, 4.9, 5.4, 5.2, 5.0, 5.3, 5.5, 5.2, 5.1, 4.9],
+		women: 58,
+		unansweredBase: 3,
+		queryBase: 72,
+	},
 };
 
 const regionFactors = {
-  global: { volume: 1, attrition: 1 },
-  emea: { volume: 0.72, attrition: 0.94, womenOverride: 47 },
-  india: { volume: 0.58, attrition: 0.88, womenOverride: 61 },
-  apac: { volume: 0.66, attrition: 1.05, womenOverride: 54 },
-  "north-america": { volume: 0.76, attrition: 1.08, womenOverride: 20 },
+	global: { volume: 1, attrition: 1 },
+	emea: { volume: 0.72, attrition: 0.94, womenOverride: 47 },
+	india: { volume: 0.58, attrition: 0.88, womenOverride: 61 },
+	apac: { volume: 0.66, attrition: 1.05, womenOverride: 54 },
+	"north-america": { volume: 0.76, attrition: 1.08, womenOverride: 20 },
 };
 
 const businessUnitKeys = Object.keys(workforceMockData);
 
 const adminUsers = [
-  { id: "u-priya", name: "Priya Gadkari", email: "pgadkari@russellinvestments.com", role: "Admin", status: "Enabled", lastLogin: "Today, 10:42" },
-  { id: "u-amrita", name: "Amrita Shah", email: "amrita.shah@russellinvestments.com", role: "HR", status: "Enabled", lastLogin: "Today, 09:18" },
-  { id: "u-rahul", name: "Rahul Menon", email: "rahul.menon@russellinvestments.com", role: "Manager", status: "Enabled", lastLogin: "Yesterday" },
-  { id: "u-vikram", name: "Vikram Rao", email: "vikram.rao@russellinvestments.com", role: "Executive", status: "Disabled", lastLogin: "Jun 12" },
+	{
+		id: "u-priya",
+		name: "Priya Gadkari",
+		email: "pgadkari@russellinvestments.com",
+		role: "Admin",
+		status: "Enabled",
+		lastLogin: "Today, 10:42",
+	},
+	{
+		id: "u-amrita",
+		name: "Amrita Shah",
+		email: "amrita.shah@russellinvestments.com",
+		role: "HR",
+		status: "Enabled",
+		lastLogin: "Today, 09:18",
+	},
+	{
+		id: "u-rahul",
+		name: "Rahul Menon",
+		email: "rahul.menon@russellinvestments.com",
+		role: "Manager",
+		status: "Enabled",
+		lastLogin: "Yesterday",
+	},
+	{
+		id: "u-vikram",
+		name: "Vikram Rao",
+		email: "vikram.rao@russellinvestments.com",
+		role: "Executive",
+		status: "Disabled",
+		lastLogin: "Jun 12",
+	},
 ];
 
 const conversationLogs = [
-  {
-    id: "c-1048",
-    question: "How do I report a POSH incident?",
-    role: "Employee",
-    status: "Escalated",
-    confidence: "Medium",
-    route: "indiaposh@russellinvestments.com",
-    source: "POSH escalation workflow",
-    time: "11:32",
-  },
-  {
-    id: "c-1047",
-    question: "Can my manager approve regional leave exceptions?",
-    role: "Manager",
-    status: "Low confidence",
-    confidence: "Low",
-    route: "HR manual review",
-    source: "Parental Leave Policy",
-    time: "10:58",
-  },
-  {
-    id: "c-1046",
-    question: "How do I update bank details in Workday?",
-    role: "Employee",
-    status: "Answered",
-    confidence: "High",
-    route: "None",
-    source: "Workday Guidance",
-    time: "10:11",
-  },
-  {
-    id: "c-1045",
-    question: "Show quarterly attrition by department.",
-    role: "HR",
-    status: "Unanswered",
-    confidence: "Low",
-    route: "Analytics dataset missing",
-    source: "No matched report",
-    time: "09:44",
-  },
+	{
+		id: "c-1048",
+		question: "How do I report a POSH incident?",
+		role: "Employee",
+		status: "Escalated",
+		confidence: "Medium",
+		route: "indiaposh@russellinvestments.com",
+		source: "POSH escalation workflow",
+		time: "11:32",
+	},
+	{
+		id: "c-1047",
+		question: "Can my manager approve regional leave exceptions?",
+		role: "Manager",
+		status: "Low confidence",
+		confidence: "Low",
+		route: "HR manual review",
+		source: "Parental Leave Policy",
+		time: "10:58",
+	},
+	{
+		id: "c-1046",
+		question: "How do I update bank details in Workday?",
+		role: "Employee",
+		status: "Answered",
+		confidence: "High",
+		route: "None",
+		source: "Workday Guidance",
+		time: "10:11",
+	},
+	{
+		id: "c-1045",
+		question: "Show quarterly attrition by department.",
+		role: "HR",
+		status: "Unanswered",
+		confidence: "Low",
+		route: "Analytics dataset missing",
+		source: "No matched report",
+		time: "09:44",
+	},
 ];
 
 const adminServices = [
-  { name: "Authentication", state: "Healthy", detail: "Password auth responding in 114 ms" },
-  { name: "Redis policies", state: "Healthy", detail: "7 policy documents available" },
-  { name: "Redis workforce data", state: "Warning", detail: "Leave balance refresh delayed 18 min" },
-  { name: "Chat Service", state: "Healthy", detail: "p95 response 3.8 sec" },
-  { name: "RAG Engine", state: "Healthy", detail: "Source attribution enabled" },
-  { name: "Email escalation", state: "Healthy", detail: "HR and POSH routing online" },
+	{
+		name: "Authentication",
+		state: "Healthy",
+		detail: "Password auth responding in 114 ms",
+	},
+	{
+		name: "Redis policies",
+		state: "Healthy",
+		detail: "7 policy documents available",
+	},
+	{
+		name: "Redis workforce data",
+		state: "Warning",
+		detail: "Leave balance refresh delayed 18 min",
+	},
+	{ name: "Chat Service", state: "Healthy", detail: "p95 response 3.8 sec" },
+	{
+		name: "RAG Engine",
+		state: "Healthy",
+		detail: "Source attribution enabled",
+	},
+	{
+		name: "Email escalation",
+		state: "Healthy",
+		detail: "HR and POSH routing online",
+	},
 ];
 
 const feedbackItems = [
-  { id: "f-201", score: "Negative", comment: "Answer missed regional leave exception.", owner: "HR Ops", status: "Open" },
-  { id: "f-200", score: "Positive", comment: "Workday address update steps were clear.", owner: "HR Service Centre", status: "Reviewed" },
-  { id: "f-199", score: "Negative", comment: "Expense deadline answer needs source date.", owner: "Finance Ops", status: "Open" },
+	{
+		id: "f-201",
+		score: "Negative",
+		comment: "Answer missed regional leave exception.",
+		owner: "HR Ops",
+		status: "Open",
+	},
+	{
+		id: "f-200",
+		score: "Positive",
+		comment: "Workday address update steps were clear.",
+		owner: "HR Service Centre",
+		status: "Reviewed",
+	},
+	{
+		id: "f-199",
+		score: "Negative",
+		comment: "Expense deadline answer needs source date.",
+		owner: "Finance Ops",
+		status: "Open",
+	},
 ];
 
 const escalationItems = [
-  { id: "e-118", type: "POSH", route: "indiaposh@russellinvestments.com", status: "Routed", detail: "Sensitive incident text hidden" },
-  { id: "e-117", type: "HR Service Centre", route: "hrsvc@russellinvestments.com", status: "Pending review", detail: "Policy confidence below threshold" },
-  { id: "e-116", type: "HR Operations", route: "HR manual queue", status: "Assigned", detail: "Repeated unanswered topic" },
+	{
+		id: "e-118",
+		type: "POSH",
+		route: "indiaposh@russellinvestments.com",
+		status: "Routed",
+		detail: "Sensitive incident text hidden",
+	},
+	{
+		id: "e-117",
+		type: "HR Service Centre",
+		route: "hrsvc@russellinvestments.com",
+		status: "Pending review",
+		detail: "Policy confidence below threshold",
+	},
+	{
+		id: "e-116",
+		type: "HR Operations",
+		route: "HR manual queue",
+		status: "Assigned",
+		detail: "Repeated unanswered topic",
+	},
 ];
 
 const adminRoles = ["Employee", "Manager", "HR", "Executive", "Admin"];
-let documents = [
-  {
-    id: "parental-leave",
-    title: "Parental Leave Policy",
-    owner: "HR Benefits",
-    category: "Benefits",
-    status: "Published",
-    updated: "2026-06-02",
-    fileName: "parental-leave-policy.pdf",
-    fileType: "PDF",
-    size: "214 KB",
-    freshness: "Current",
-    summary:
-      "Eligibility, notice period, caregiver definitions, supporting documents, and application steps for parental leave.",
-    content:
-      "Parental leave eligibility depends on employment category, continuous service period, and caregiver type. Employees should submit expected leave dates, required supporting documents, and manager notification before the policy deadline.",
-  },
-  {
-    id: "expense-policy",
-    title: "Expense Reimbursement Policy",
-    owner: "Finance Ops",
-    category: "Expense and Travel",
-    status: "Published",
-    updated: "2026-05-18",
-    fileName: "expense-reimbursement-policy.pdf",
-    fileType: "PDF",
-    size: "188 KB",
-    freshness: "Review soon",
-    summary: "Rules for receipts, business purpose, approval flow, reimbursement windows, and excluded expenses.",
-    content:
-      "Expense claims require itemized receipts, a clear business purpose, and approval before reimbursement. Claims should be submitted within the policy window and may be rejected if documentation is incomplete.",
-  },
-  {
-    id: "travel-policy",
-    title: "Business Travel Policy",
-    owner: "People Operations",
-    category: "Expense and Travel",
-    status: "Published",
-    updated: "2026-04-27",
-    fileName: "business-travel-policy.pdf",
-    fileType: "PDF",
-    size: "241 KB",
-    freshness: "Current",
-    summary: "Pre-approval requirements, booking channels, travel classes, hotel limits, and post-trip claims.",
-    content:
-      "Business travel requires manager approval before booking. Employees should use approved channels where required, retain receipts, and submit travel-related expenses after the trip.",
-  },
-  {
-    id: "new-joiner",
-    title: "New Joiner Handbook",
-    owner: "HR Service Centre",
-    category: "Onboarding",
-    status: "Draft",
-    updated: "2026-06-10",
-    fileName: "new-joiner-handbook.docx",
-    fileType: "DOCX",
-    size: "312 KB",
-    freshness: "Current",
-    summary: "First-week tasks, mandatory training, benefits timelines, workplace systems, and policy orientation.",
-    content:
-      "New joiners should complete HR profile setup, payroll details, mandatory training, policy acknowledgement, and benefits enrollment checks during onboarding.",
-  },
-  {
-    id: "conduct",
-    title: "Code of Conduct",
-    owner: "Compliance",
-    category: "Code of Conduct",
-    status: "Published",
-    updated: "2026-03-14",
-    fileName: "code-of-conduct.pdf",
-    fileType: "PDF",
-    size: "426 KB",
-    freshness: "Review soon",
-    summary: "Expected workplace behavior, conflict disclosures, reporting channels, and ethics guidance.",
-    content:
-      "The Code of Conduct defines expected behavior, reporting responsibilities, conflict disclosure requirements, and escalation channels for sensitive workplace concerns.",
-  },
-  {
-    id: "performance-guidelines",
-    title: "Performance Management Guidelines",
-    owner: "Talent Team",
-    category: "Talent and Performance Management",
-    status: "Published",
-    updated: "2026-05-29",
-    fileName: "performance-management-guidelines.pdf",
-    fileType: "PDF",
-    size: "276 KB",
-    freshness: "Current",
-    summary: "Goal setting, review cycles, manager check-ins, calibration, and development planning guidance.",
-    content:
-      "Performance management guidance covers goal setting, mid-year check-ins, year-end review expectations, feedback quality, and manager responsibilities during review cycles.",
-  },
-  {
-    id: "career-mobility",
-    title: "Internal Mobility Policy",
-    owner: "Talent Team",
-    category: "Talent and Performance Management",
-    status: "Published",
-    updated: "2026-04-08",
-    fileName: "internal-mobility-policy.pdf",
-    fileType: "PDF",
-    size: "163 KB",
-    freshness: "Current",
-    summary: "Internal role eligibility, manager notification timing, application process, and transfer expectations.",
-    content:
-      "Internal mobility policy explains eligibility for open roles, manager notification expectations, interview process guidance, and transition planning after an accepted transfer.",
-  },
+const documents = [
+	{
+		id: "parental-leave",
+		title: "Parental Leave Policy",
+		owner: "HR Benefits",
+		category: "Benefits",
+		status: "Published",
+		updated: "2026-06-02",
+		fileName: "parental-leave-policy.pdf",
+		fileType: "PDF",
+		size: "214 KB",
+		freshness: "Current",
+		summary:
+			"Eligibility, notice period, caregiver definitions, supporting documents, and application steps for parental leave.",
+		content:
+			"Parental leave eligibility depends on employment category, continuous service period, and caregiver type. Employees should submit expected leave dates, required supporting documents, and manager notification before the policy deadline.",
+	},
+	{
+		id: "expense-policy",
+		title: "Expense Reimbursement Policy",
+		owner: "Finance Ops",
+		category: "Expense and Travel",
+		status: "Published",
+		updated: "2026-05-18",
+		fileName: "expense-reimbursement-policy.pdf",
+		fileType: "PDF",
+		size: "188 KB",
+		freshness: "Review soon",
+		summary:
+			"Rules for receipts, business purpose, approval flow, reimbursement windows, and excluded expenses.",
+		content:
+			"Expense claims require itemized receipts, a clear business purpose, and approval before reimbursement. Claims should be submitted within the policy window and may be rejected if documentation is incomplete.",
+	},
+	{
+		id: "travel-policy",
+		title: "Business Travel Policy",
+		owner: "People Operations",
+		category: "Expense and Travel",
+		status: "Published",
+		updated: "2026-04-27",
+		fileName: "business-travel-policy.pdf",
+		fileType: "PDF",
+		size: "241 KB",
+		freshness: "Current",
+		summary:
+			"Pre-approval requirements, booking channels, travel classes, hotel limits, and post-trip claims.",
+		content:
+			"Business travel requires manager approval before booking. Employees should use approved channels where required, retain receipts, and submit travel-related expenses after the trip.",
+	},
+	{
+		id: "new-joiner",
+		title: "New Joiner Handbook",
+		owner: "HR Service Centre",
+		category: "Onboarding",
+		status: "Draft",
+		updated: "2026-06-10",
+		fileName: "new-joiner-handbook.docx",
+		fileType: "DOCX",
+		size: "312 KB",
+		freshness: "Current",
+		summary:
+			"First-week tasks, mandatory training, benefits timelines, workplace systems, and policy orientation.",
+		content:
+			"New joiners should complete HR profile setup, payroll details, mandatory training, policy acknowledgement, and benefits enrollment checks during onboarding.",
+	},
+	{
+		id: "conduct",
+		title: "Code of Conduct",
+		owner: "Compliance",
+		category: "Code of Conduct",
+		status: "Published",
+		updated: "2026-03-14",
+		fileName: "code-of-conduct.pdf",
+		fileType: "PDF",
+		size: "426 KB",
+		freshness: "Review soon",
+		summary:
+			"Expected workplace behavior, conflict disclosures, reporting channels, and ethics guidance.",
+		content:
+			"The Code of Conduct defines expected behavior, reporting responsibilities, conflict disclosure requirements, and escalation channels for sensitive workplace concerns.",
+	},
+	{
+		id: "performance-guidelines",
+		title: "Performance Management Guidelines",
+		owner: "Talent Team",
+		category: "Talent and Performance Management",
+		status: "Published",
+		updated: "2026-05-29",
+		fileName: "performance-management-guidelines.pdf",
+		fileType: "PDF",
+		size: "276 KB",
+		freshness: "Current",
+		summary:
+			"Goal setting, review cycles, manager check-ins, calibration, and development planning guidance.",
+		content:
+			"Performance management guidance covers goal setting, mid-year check-ins, year-end review expectations, feedback quality, and manager responsibilities during review cycles.",
+	},
+	{
+		id: "career-mobility",
+		title: "Internal Mobility Policy",
+		owner: "Talent Team",
+		category: "Talent and Performance Management",
+		status: "Published",
+		updated: "2026-04-08",
+		fileName: "internal-mobility-policy.pdf",
+		fileType: "PDF",
+		size: "163 KB",
+		freshness: "Current",
+		summary:
+			"Internal role eligibility, manager notification timing, application process, and transfer expectations.",
+		content:
+			"Internal mobility policy explains eligibility for open roles, manager notification expectations, interview process guidance, and transition planning after an accepted transfer.",
+	},
 ];
 
 function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, (char) => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;",
-    };
-    return entities[char];
-  });
+	return value.replace(/[&<>"']/g, (char) => {
+		const entities = {
+			"&": "&amp;",
+			"<": "&lt;",
+			">": "&gt;",
+			'"': "&quot;",
+			"'": "&#039;",
+		};
+		return entities[char];
+	});
 }
 
 function findPolicy(question) {
-  const normalized = question.toLowerCase();
-  let bestPolicy = null;
-  let bestScore = 0;
+	const normalized = question.toLowerCase();
+	let bestPolicy = null;
+	let bestScore = 0;
 
-  for (const policy of policies) {
-    const score = policy.keywords.reduce((count, keyword) => {
-      return normalized.includes(keyword) ? count + 1 : count;
-    }, 0);
+	for (const policy of policies) {
+		const score = policy.keywords.reduce((count, keyword) => {
+			return normalized.includes(keyword) ? count + 1 : count;
+		}, 0);
 
-    if (score > bestScore) {
-      bestScore = score;
-      bestPolicy = policy;
-    }
-  }
+		if (score > bestScore) {
+			bestScore = score;
+			bestPolicy = policy;
+		}
+	}
 
-  return bestScore > 0 ? bestPolicy : null;
+	return bestScore > 0 ? bestPolicy : null;
 }
 
 function scrollToBottom() {
-  chatStream.scrollTop = chatStream.scrollHeight;
+	chatStream.scrollTop = chatStream.scrollHeight;
 }
 
 function clearEmptyState() {
-  const emptyState = document.querySelector("#emptyState");
-  if (emptyState) {
-    emptyState.remove();
-  }
+	const emptyState = document.querySelector("#emptyState");
+	if (emptyState) {
+		emptyState.remove();
+	}
 }
 
 function setActiveTab(tab) {
-  navButtons.forEach((button) => {
-    button.classList.toggle("active", button.dataset.tab === tab);
-  });
+	navButtons.forEach((button) => {
+		button.classList.toggle("active", button.dataset.tab === tab);
+	});
 }
 
 function prepareChatForQuestion() {
-  setActiveTab("chat");
-  document.body.classList.remove("page-scroll");
-  document.querySelector(".app-frame").classList.remove("page-scroll-frame");
-  chatPanel.classList.remove("admin-mode", "utility-mode");
-  workspace.classList.remove("admin-workspace");
-  if (chatStream.querySelector(".tab-panel, .sources-screen, .admin-screen")) {
-    chatStream.innerHTML = "";
-  }
-  clearEmptyState();
+	setActiveTab("chat");
+	document.body.classList.remove("page-scroll");
+	document.querySelector(".app-frame").classList.remove("page-scroll-frame");
+	chatPanel.classList.remove("admin-mode", "utility-mode");
+	workspace.classList.remove("admin-workspace");
+	if (chatStream.querySelector(".tab-panel, .sources-screen, .admin-screen")) {
+		chatStream.innerHTML = "";
+	}
+	clearEmptyState();
 }
 
 function renderUserMessage(question) {
-  prepareChatForQuestion();
-  const message = document.createElement("article");
-  message.className = "message question";
-  message.innerHTML = `<p>${escapeHtml(question)}</p>`;
-  chatStream.append(message);
-  scrollToBottom();
+	prepareChatForQuestion();
+	const message = document.createElement("article");
+	message.className = "message question";
+	message.innerHTML = `<p>${escapeHtml(question)}</p>`;
+	chatStream.append(message);
+	scrollToBottom();
 }
 
 function renderTyping() {
-  const typing = document.createElement("article");
-  typing.className = "message typing";
-  typing.setAttribute("aria-label", "AskRIA is searching policy documents");
-  typing.innerHTML = "<span></span><span></span><span></span>";
-  chatStream.append(typing);
-  scrollToBottom();
-  return typing;
+	const typing = document.createElement("article");
+	typing.className = "message typing";
+	typing.setAttribute("aria-label", "AskRIA is searching policy documents");
+	typing.innerHTML = "<span></span><span></span><span></span>";
+	chatStream.append(typing);
+	scrollToBottom();
+	return typing;
 }
 
 function renderAnswer(policy) {
-  const isFallback = !policy;
-  const data = policy || fallback;
-  const answer = document.createElement("article");
-  answer.className = `message ${isFallback ? "fallback" : "answer"}`;
+	const isFallback = !policy;
+	const data = policy || fallback;
+	const answer = document.createElement("article");
+	answer.className = `message ${isFallback ? "fallback" : "answer"}`;
 
-  const steps = data.steps
-    ? `<ol>${data.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`
-    : "";
-  const citations = data.citations
-    .map((citation) => `<a href="#" aria-label="Citation: ${escapeHtml(citation)}">${escapeHtml(citation)}</a>`)
-    .join("");
+	const steps = data.steps
+		? `<ol>${data.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`
+		: "";
+	const citations = data.citations
+		.map(
+			(citation) =>
+				`<a href="#" aria-label="Citation: ${escapeHtml(citation)}">${escapeHtml(citation)}</a>`,
+		)
+		.join("");
 
-  answer.innerHTML = `
+	answer.innerHTML = `
     <p>${escapeHtml(data.answer)}</p>
     ${steps}
     <div class="citations" aria-label="Citations">${citations}</div>
     <p class="source-note">${isFallback ? "Needs verification" : "Answered from mock vector document search"}</p>
   `;
-  chatStream.append(answer);
+	chatStream.append(answer);
 
-  if (policy?.checklist) {
-    renderChecklist(policy.checklist);
-  }
+	if (policy?.checklist) {
+		renderChecklist(policy.checklist);
+	}
 
-  scrollToBottom();
+	scrollToBottom();
 }
 
 function renderChecklist(checklist) {
-  const helper = document.createElement("article");
-  helper.className = "policy-helper";
-  helper.setAttribute("aria-label", checklist.title);
-  const items = checklist.items
-    .map(
-      (item, index) => `
+	const helper = document.createElement("article");
+	helper.className = "policy-helper";
+	helper.setAttribute("aria-label", checklist.title);
+	const items = checklist.items
+		.map(
+			(item, index) => `
         <label>
           <input type="checkbox" ${index < 2 ? "checked" : ""} />
           ${escapeHtml(item)}
         </label>
       `,
-    )
-    .join("");
+		)
+		.join("");
 
-  helper.innerHTML = `
+	helper.innerHTML = `
     <div class="helper-title">
       <span>${escapeHtml(checklist.title)}</span>
       <small>Interactive</small>
@@ -576,98 +739,106 @@ function renderChecklist(checklist) {
     ${items}
     <p class="helper-progress"></p>
   `;
-  chatStream.append(helper);
-  updateChecklistProgress(helper);
+	chatStream.append(helper);
+	updateChecklistProgress(helper);
 }
 
 function updateChecklistProgress(helper) {
-  const boxes = [...helper.querySelectorAll("input")];
-  const checked = boxes.filter((box) => box.checked).length;
-  const progress = helper.querySelector(".helper-progress");
-  progress.textContent =
-    checked === boxes.length
-      ? "All checks complete. You are ready to review the policy steps."
-      : `${checked} of ${boxes.length} checks complete.`;
+	const boxes = [...helper.querySelectorAll("input")];
+	const checked = boxes.filter((box) => box.checked).length;
+	const progress = helper.querySelector(".helper-progress");
+	progress.textContent =
+		checked === boxes.length
+			? "All checks complete. You are ready to review the policy steps."
+			: `${checked} of ${boxes.length} checks complete.`;
 }
 
 async function askQuestion(question) {
-  const trimmed = question.trim();
-  if (!trimmed) return;
+	const trimmed = question.trim();
+	if (!trimmed) return;
 
-  input.value = "";
-  renderUserMessage(trimmed);
-  const typing = renderTyping();
+	input.value = "";
+	renderUserMessage(trimmed);
+	const typing = renderTyping();
 
-  await new Promise((resolve) => setTimeout(resolve, 650));
-  typing.remove();
-  renderAnswer(findPolicy(trimmed));
+	await new Promise((resolve) => setTimeout(resolve, 650));
+	typing.remove();
+	renderAnswer(findPolicy(trimmed));
 }
 
 function showTab(tab) {
-  const isReportPage = tab === "admin" || tab === "dashboards";
-  setActiveTab(tab);
-  chatPanel.classList.toggle("admin-mode", isReportPage);
-  chatPanel.classList.toggle("utility-mode", tab !== "chat");
-  workspace.classList.toggle("admin-workspace", isReportPage);
-  document.body.classList.toggle("page-scroll", isReportPage);
-  document.querySelector(".app-frame").classList.toggle("page-scroll-frame", isReportPage);
-  chatStream.innerHTML = "";
+	const isReportPage = tab === "admin" || tab === "dashboards";
+	setActiveTab(tab);
+	chatPanel.classList.toggle("admin-mode", isReportPage);
+	chatPanel.classList.toggle("utility-mode", tab !== "chat");
+	workspace.classList.toggle("admin-workspace", isReportPage);
+	document.body.classList.toggle("page-scroll", isReportPage);
+	document
+		.querySelector(".app-frame")
+		.classList.toggle("page-scroll-frame", isReportPage);
+	chatStream.innerHTML = "";
 
-  if (tab === "chat") {
-    chatStream.innerHTML = `
+	if (tab === "chat") {
+		chatStream.innerHTML = `
       <section class="empty-state" id="emptyState">
         <span>AskRIA</span>
-        <h1>Hi Priya, how can I help you today?</h1>
-        <p>Searches HR policies and documents, then answers with citations.</p>
+        <h1>Hi Priya</h1>
+        <h2>How can I help you today?</h2>
+        <p>Searches HR policies, documents with cited answers, and leave balance.</p>
         <div class="quick-prompts">
           <button type="button" data-question="Am I eligible for parental leave as a new joiner?">Parental leave eligibility</button>
-          <button type="button" data-question="Can I claim relocation or travel expenses?">Expense rules</button>
+          <button type="button" data-question="What is my current leave balance?">Leave Balance</button>
           <button type="button" data-question="What should I complete during onboarding?">New joiner checklist</button>
         </div>
       </section>
     `;
-    chatStream.querySelectorAll("[data-question]").forEach((button) => {
-      button.addEventListener("click", () => askQuestion(button.dataset.question));
-    });
-    return;
-  }
+		chatStream.querySelectorAll("[data-question]").forEach((button) => {
+			button.addEventListener("click", () =>
+				askQuestion(button.dataset.question),
+			);
+		});
+		return;
+	}
 
-  if (tab === "admin") {
-    renderAdmin();
-    return;
-  }
+	if (tab === "admin") {
+		renderAdmin();
+		return;
+	}
 
-  if (tab === "dashboards") {
-    renderDashboards();
-    return;
-  }
+	if (tab === "dashboards") {
+		renderDashboards();
+		return;
+	}
 
-  if (tab === "sources") {
-    renderSourceFolders();
-  }
+	if (tab === "sources") {
+		renderSourceFolders();
+	}
 }
 
 function getSourceCategories() {
-  const categoryMap = documents.reduce((map, document) => {
-    if (!map.has(document.category)) {
-      map.set(document.category, []);
-    }
-    map.get(document.category).push(document);
-    return map;
-  }, new Map());
+	const categoryMap = documents.reduce((map, document) => {
+		if (!map.has(document.category)) {
+			map.set(document.category, []);
+		}
+		map.get(document.category).push(document);
+		return map;
+	}, new Map());
 
-  return [...categoryMap.entries()]
-    .map(([name, categoryDocuments]) => ({
-      id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
-      name,
-      documents: categoryDocuments,
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+	return [...categoryMap.entries()]
+		.map(([name, categoryDocuments]) => ({
+			id: name
+				.toLowerCase()
+				.replace(/[^a-z0-9]+/g, "-")
+				.replace(/(^-|-$)/g, ""),
+			name,
+			documents: categoryDocuments,
+		}))
+		.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function renderSourceFolders() {
-  const categories = getSourceCategories();
-  chatStream.innerHTML = `
+	const categories = getSourceCategories();
+	chatStream.innerHTML = `
     <section class="sources-screen" aria-label="Source policy folders">
       <div class="sources-head">
         <div>
@@ -687,23 +858,25 @@ function renderSourceFolders() {
     </section>
   `;
 
-  chatStream.querySelectorAll(".source-folder").forEach((folder) => {
-    folder.addEventListener("dblclick", () => renderSourceCategory(folder.dataset.category));
-    folder.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        renderSourceCategory(folder.dataset.category);
-      }
-    });
-  });
+	chatStream.querySelectorAll(".source-folder").forEach((folder) => {
+		folder.addEventListener("dblclick", () =>
+			renderSourceCategory(folder.dataset.category),
+		);
+		folder.addEventListener("keydown", (event) => {
+			if (event.key === "Enter") {
+				renderSourceCategory(folder.dataset.category);
+			}
+		});
+	});
 }
 
 function renderSourceFolder(category) {
-  const latest = category.documents
-    .map((document) => document.updated)
-    .sort()
-    .at(-1);
+	const latest = category.documents
+		.map((document) => document.updated)
+		.sort()
+		.at(-1);
 
-  return `
+	return `
     <button class="source-folder" type="button" data-category="${escapeHtml(category.id)}">
       <span class="folder-icon" aria-hidden="true"></span>
       <span class="folder-copy">
@@ -716,10 +889,10 @@ function renderSourceFolder(category) {
 }
 
 function renderSourceCategory(categoryId) {
-  const category = getSourceCategories().find((item) => item.id === categoryId);
-  if (!category) return;
+	const category = getSourceCategories().find((item) => item.id === categoryId);
+	if (!category) return;
 
-  chatStream.innerHTML = `
+	chatStream.innerHTML = `
     <section class="sources-screen" aria-label="${escapeHtml(category.name)} policies">
       <div class="sources-head category-head">
         <button class="back-button" type="button" id="backToFolders">Back</button>
@@ -736,19 +909,29 @@ function renderSourceCategory(categoryId) {
     </section>
   `;
 
-  document.querySelector("#backToFolders").addEventListener("click", renderSourceFolders);
-  chatStream.querySelectorAll(".source-policy").forEach((row) => {
-    row.addEventListener("dblclick", () => openDocumentPreview(documents.find((document) => document.id === row.dataset.id)));
-  });
-  chatStream.querySelectorAll("[data-preview-source]").forEach((button) => {
-    button.addEventListener("click", () => {
-      openDocumentPreview(documents.find((document) => document.id === button.dataset.previewSource));
-    });
-  });
+	document
+		.querySelector("#backToFolders")
+		.addEventListener("click", renderSourceFolders);
+	chatStream.querySelectorAll(".source-policy").forEach((row) => {
+		row.addEventListener("dblclick", () =>
+			openDocumentPreview(
+				documents.find((document) => document.id === row.dataset.id),
+			),
+		);
+	});
+	chatStream.querySelectorAll("[data-preview-source]").forEach((button) => {
+		button.addEventListener("click", () => {
+			openDocumentPreview(
+				documents.find(
+					(document) => document.id === button.dataset.previewSource,
+				),
+			);
+		});
+	});
 }
 
 function renderSourcePolicy(document) {
-  return `
+	return `
     <article class="source-policy" data-id="${escapeHtml(document.id)}">
       <div class="policy-filemark">${escapeHtml(document.fileType)}</div>
       <div>
@@ -767,7 +950,7 @@ function renderSourcePolicy(document) {
 }
 
 function renderDashboards() {
-  chatStream.innerHTML = `
+	chatStream.innerHTML = `
     <section class="admin-screen">
       <div class="dashboard-shell">
         <div class="dashboard-main">
@@ -887,14 +1070,14 @@ function renderDashboards() {
     </section>
   `;
 
-  bindFloatingAssistant(
-    "Parental leave is the highest-demand policy gap: 126 asks, 7 unanswered, and +14% trend. Update that FAQ first.",
-  );
-  renderAdminCharts();
+	bindFloatingAssistant(
+		"Parental leave is the highest-demand policy gap: 126 asks, 7 unanswered, and +14% trend. Update that FAQ first.",
+	);
+	renderAdminCharts();
 }
 
 function renderAdmin() {
-  chatStream.innerHTML = `
+	chatStream.innerHTML = `
     <section class="admin-screen">
       <div class="dashboard-shell">
         <div class="dashboard-main">
@@ -1038,12 +1221,12 @@ function renderAdmin() {
     </section>
   `;
 
-  bindAdminEvents();
-  renderAdminCharts();
+	bindAdminEvents();
+	renderAdminCharts();
 }
 
 function renderServiceStatus(service) {
-  return `
+	return `
     <article class="service-status ${service.state.toLowerCase()}">
       <span></span>
       <div>
@@ -1056,7 +1239,7 @@ function renderServiceStatus(service) {
 }
 
 function renderAdminUser(user) {
-  return `
+	return `
     <article class="admin-row user-row" data-user-id="${escapeHtml(user.id)}">
       <div>
         <strong>${escapeHtml(user.name)}</strong>
@@ -1075,8 +1258,8 @@ function renderAdminUser(user) {
 }
 
 function renderConversationLog(log) {
-  const statusClass = log.status.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  return `
+	const statusClass = log.status.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+	return `
     <article class="conversation-row" data-status="${escapeHtml(statusClass)}" data-query="${escapeHtml(`${log.question} ${log.role} ${log.status} ${log.route}`.toLowerCase())}">
       <div>
         <strong>${escapeHtml(log.question)}</strong>
@@ -1093,8 +1276,10 @@ function renderConversationLog(log) {
 }
 
 function renderKnowledgeDocument(document) {
-  const freshnessClass = document.freshness.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  return `
+	const freshnessClass = document.freshness
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-");
+	return `
     <article class="knowledge-row">
       <div class="policy-filemark">${escapeHtml(document.fileType)}</div>
       <div>
@@ -1108,7 +1293,7 @@ function renderKnowledgeDocument(document) {
 }
 
 function renderFeedbackItem(item) {
-  return `
+	return `
     <article class="feedback-row">
       <span class="status ${item.score.toLowerCase()}">${escapeHtml(item.score)}</span>
       <div>
@@ -1120,7 +1305,7 @@ function renderFeedbackItem(item) {
 }
 
 function renderEscalationItem(item) {
-  return `
+	return `
     <article class="escalation-row ${item.type.toLowerCase()}">
       <div>
         <strong>${escapeHtml(item.type)} escalation</strong>
@@ -1133,125 +1318,159 @@ function renderEscalationItem(item) {
 }
 
 function getBusinessUnitDataset() {
-  if (dashboardFilters.businessUnit !== "all") {
-    return workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
-  }
+	if (dashboardFilters.businessUnit !== "all") {
+		return (
+			workforceMockData[dashboardFilters.businessUnit] ||
+			workforceMockData.investment
+		);
+	}
 
-  const totals = businessUnitKeys.reduce(
-    (combined, key) => {
-      const unit = workforceMockData[key];
-      unit.headcount.forEach((value, index) => {
-        combined.headcount[index] += value;
-        combined.hires[index] += unit.hires[index];
-        combined.attritionWeight[index] += unit.attrition[index] * value;
-      });
-      combined.weightedWomen += unit.women * unit.headcount.at(-1);
-      combined.finalHeadcount += unit.headcount.at(-1);
-      combined.unansweredBase += unit.unansweredBase;
-      combined.queryBase += unit.queryBase;
-      return combined;
-    },
-    {
-      headcount: Array(monthLabels.length).fill(0),
-      hires: Array(monthLabels.length).fill(0),
-      attritionWeight: Array(monthLabels.length).fill(0),
-      weightedWomen: 0,
-      finalHeadcount: 0,
-      unansweredBase: 0,
-      queryBase: 0,
-    },
-  );
+	const totals = businessUnitKeys.reduce(
+		(combined, key) => {
+			const unit = workforceMockData[key];
+			unit.headcount.forEach((value, index) => {
+				combined.headcount[index] += value;
+				combined.hires[index] += unit.hires[index];
+				combined.attritionWeight[index] += unit.attrition[index] * value;
+			});
+			combined.weightedWomen += unit.women * unit.headcount.at(-1);
+			combined.finalHeadcount += unit.headcount.at(-1);
+			combined.unansweredBase += unit.unansweredBase;
+			combined.queryBase += unit.queryBase;
+			return combined;
+		},
+		{
+			headcount: Array(monthLabels.length).fill(0),
+			hires: Array(monthLabels.length).fill(0),
+			attritionWeight: Array(monthLabels.length).fill(0),
+			weightedWomen: 0,
+			finalHeadcount: 0,
+			unansweredBase: 0,
+			queryBase: 0,
+		},
+	);
 
-  return {
-    headcount: totals.headcount,
-    hires: totals.hires,
-    attrition: totals.attritionWeight.map((value, index) => Number((value / Math.max(1, totals.headcount[index])).toFixed(1))),
-    women: Math.round(totals.weightedWomen / Math.max(1, totals.finalHeadcount)),
-    unansweredBase: totals.unansweredBase,
-    queryBase: totals.queryBase,
-  };
+	return {
+		headcount: totals.headcount,
+		hires: totals.hires,
+		attrition: totals.attritionWeight.map((value, index) =>
+			Number((value / Math.max(1, totals.headcount[index])).toFixed(1)),
+		),
+		women: Math.round(
+			totals.weightedWomen / Math.max(1, totals.finalHeadcount),
+		),
+		unansweredBase: totals.unansweredBase,
+		queryBase: totals.queryBase,
+	};
 }
 
 function average(values) {
-  return values.reduce((sum, value) => sum + value, 0) / Math.max(1, values.length);
+	return (
+		values.reduce((sum, value) => sum + value, 0) / Math.max(1, values.length)
+	);
 }
 
 function getQuarterlySeries(base, factor) {
-  return quarterLabels.map((label, quarterIndex) => {
-    const start = quarterIndex * 3;
-    const monthIndexes = [start, start + 1, start + 2];
-    const quarterHeadcount = Math.round(base.headcount[monthIndexes.at(-1)] * factor.volume);
-    const quarterHires = monthIndexes.reduce((sum, index) => sum + Math.max(1, Math.round(base.hires[index] * factor.volume)), 0);
-    const quarterAttrition = Number((average(monthIndexes.map((index) => base.attrition[index])) * factor.attrition).toFixed(1));
+	return quarterLabels.map((label, quarterIndex) => {
+		const start = quarterIndex * 3;
+		const monthIndexes = [start, start + 1, start + 2];
+		const quarterHeadcount = Math.round(
+			base.headcount[monthIndexes.at(-1)] * factor.volume,
+		);
+		const quarterHires = monthIndexes.reduce(
+			(sum, index) =>
+				sum + Math.max(1, Math.round(base.hires[index] * factor.volume)),
+			0,
+		);
+		const quarterAttrition = Number(
+			(
+				average(monthIndexes.map((index) => base.attrition[index])) *
+				factor.attrition
+			).toFixed(1),
+		);
 
-    return {
-      label,
-      headcount: quarterHeadcount,
-      hires: quarterHires,
-      attrition: quarterAttrition,
-    };
-  });
+		return {
+			label,
+			headcount: quarterHeadcount,
+			hires: quarterHires,
+			attrition: quarterAttrition,
+		};
+	});
 }
 
 function getAnnualSeries(base, factor) {
-  const closingHeadcount = base.headcount.at(-1);
-  const annualHires = base.hires.reduce((sum, value) => sum + value, 0);
-  const averageAttrition = average(base.attrition);
-  const headcountGrowth = [0.72, 0.78, 0.84, 0.9, 0.96, 1];
-  const hiresGrowth = [0.62, 0.7, 0.78, 0.9, 1.08, 1.18];
-  const attritionShift = [-1.1, -0.4, 0.5, 1.2, 0.4, 0];
+	const closingHeadcount = base.headcount.at(-1);
+	const annualHires = base.hires.reduce((sum, value) => sum + value, 0);
+	const averageAttrition = average(base.attrition);
+	const headcountGrowth = [0.72, 0.78, 0.84, 0.9, 0.96, 1];
+	const hiresGrowth = [0.62, 0.7, 0.78, 0.9, 1.08, 1.18];
+	const attritionShift = [-1.1, -0.4, 0.5, 1.2, 0.4, 0];
 
-  return yearLabels.map((label, index) => ({
-    label,
-    headcount: Math.round(closingHeadcount * headcountGrowth[index] * factor.volume),
-    hires: Math.max(1, Math.round(annualHires * hiresGrowth[index] * factor.volume)),
-    attrition: Number(Math.max(0.8, averageAttrition * factor.attrition + attritionShift[index]).toFixed(1)),
-  }));
+	return yearLabels.map((label, index) => ({
+		label,
+		headcount: Math.round(
+			closingHeadcount * headcountGrowth[index] * factor.volume,
+		),
+		hires: Math.max(
+			1,
+			Math.round(annualHires * hiresGrowth[index] * factor.volume),
+		),
+		attrition: Number(
+			Math.max(
+				0.8,
+				averageAttrition * factor.attrition + attritionShift[index],
+			).toFixed(1),
+		),
+	}));
 }
 
 function getSelectedWorkforceData() {
-  const base = getBusinessUnitDataset();
-  const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
-  const monthlySeries = monthLabels.map((label, index) => ({
-    label,
-    headcount: Math.round(base.headcount[index] * factor.volume),
-    hires: Math.max(1, Math.round(base.hires[index] * factor.volume)),
-    attrition: Number((base.attrition[index] * factor.attrition).toFixed(1)),
-  }));
-  const series =
-    dashboardFilters.time === "quarter"
-      ? getQuarterlySeries(base, factor)
-      : dashboardFilters.time === "year"
-        ? getAnnualSeries(base, factor)
-        : monthlySeries;
+	const base = getBusinessUnitDataset();
+	const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
+	const monthlySeries = monthLabels.map((label, index) => ({
+		label,
+		headcount: Math.round(base.headcount[index] * factor.volume),
+		hires: Math.max(1, Math.round(base.hires[index] * factor.volume)),
+		attrition: Number((base.attrition[index] * factor.attrition).toFixed(1)),
+	}));
+	const series =
+		dashboardFilters.time === "quarter"
+			? getQuarterlySeries(base, factor)
+			: dashboardFilters.time === "year"
+				? getAnnualSeries(base, factor)
+				: monthlySeries;
 
-  const women = Math.min(75, Math.max(15, factor.womenOverride ?? base.women));
-  const labels = series.map((item) => item.label);
-  const headcount = series.map((item) => item.headcount);
-  const hires = series.map((item) => item.hires);
-  const attrition = series.map((item) => item.attrition);
+	const women = Math.min(75, Math.max(15, factor.womenOverride ?? base.women));
+	const labels = series.map((item) => item.label);
+	const headcount = series.map((item) => item.headcount);
+	const hires = series.map((item) => item.hires);
+	const attrition = series.map((item) => item.attrition);
 
-  return {
-    labels,
-    headcount,
-    hires,
-    attrition,
-    gender: [women, 100 - women - 3, 3],
-    totalHeadcount: headcount.at(-1),
-    totalHires: hires.reduce((sum, value) => sum + value, 0),
-    averageAttrition: Number((attrition.reduce((sum, value) => sum + value, 0) / attrition.length).toFixed(1)),
-    women,
-  };
+	return {
+		labels,
+		headcount,
+		hires,
+		attrition,
+		gender: [women, 100 - women - 3, 3],
+		totalHeadcount: headcount.at(-1),
+		totalHires: hires.reduce((sum, value) => sum + value, 0),
+		averageAttrition: Number(
+			(
+				attrition.reduce((sum, value) => sum + value, 0) / attrition.length
+			).toFixed(1),
+		),
+		women,
+	};
 }
 
 function formatNumber(value) {
-  return Number(value).toLocaleString("en-US");
+	return Number(value).toLocaleString("en-US");
 }
 
 function renderWorkforceMetrics() {
-  const data = getSelectedWorkforceData();
-  const timeLabel = getDashboardFilterLabel("time");
-  return `
+	const data = getSelectedWorkforceData();
+	const timeLabel = getDashboardFilterLabel("time");
+	return `
     <article><span>Total headcount</span><strong>${formatNumber(data.totalHeadcount)}</strong><small>${escapeHtml(timeLabel)} close</small></article>
     <article><span>New hires</span><strong>${formatNumber(data.totalHires)}</strong><small>${escapeHtml(timeLabel)} total</small></article>
     <article><span>Attrition</span><strong>${data.averageAttrition}%</strong><small>${escapeHtml(timeLabel)} average</small></article>
@@ -1260,36 +1479,55 @@ function renderWorkforceMetrics() {
 }
 
 function getFilteredFaqAnalytics() {
-  const base = getBusinessUnitDataset();
-  const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
-  const timeFactor = dashboardFilters.time === "month" ? 0.36 : dashboardFilters.time === "quarter" ? 0.62 : 1;
-  const queryScale = (base.queryBase / 126) * factor.volume * timeFactor;
-  const unansweredScale = (base.unansweredBase / 6) * factor.attrition * timeFactor;
-  const totalAsked = faqAnalytics.reduce((sum, item) => sum + item.asked, 0);
+	const base = getBusinessUnitDataset();
+	const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
+	const timeFactor =
+		dashboardFilters.time === "month"
+			? 0.36
+			: dashboardFilters.time === "quarter"
+				? 0.62
+				: 1;
+	const queryScale = (base.queryBase / 126) * factor.volume * timeFactor;
+	const unansweredScale =
+		(base.unansweredBase / 6) * factor.attrition * timeFactor;
+	const totalAsked = faqAnalytics.reduce((sum, item) => sum + item.asked, 0);
 
-  return faqAnalytics.map((item, index) => {
-    const asked = Math.max(8, Math.round(item.asked * queryScale * (1 - index * 0.04)));
-    const unanswered = Math.max(1, Math.round(item.unanswered * unansweredScale));
-    const answered = Math.max(0, asked - unanswered);
-    return {
-      ...item,
-      asked,
-      answered,
-      unanswered,
-      frequency: `${Math.round((asked / Math.max(1, Math.round(totalAsked * queryScale))) * 100)}%`,
-      trend: index === 0 ? "+12%" : index === 1 ? "+7%" : index === 2 ? "+4%" : "-2%",
-    };
-  });
+	return faqAnalytics.map((item, index) => {
+		const asked = Math.max(
+			8,
+			Math.round(item.asked * queryScale * (1 - index * 0.04)),
+		);
+		const unanswered = Math.max(
+			1,
+			Math.round(item.unanswered * unansweredScale),
+		);
+		const answered = Math.max(0, asked - unanswered);
+		return {
+			...item,
+			asked,
+			answered,
+			unanswered,
+			frequency: `${Math.round((asked / Math.max(1, Math.round(totalAsked * queryScale))) * 100)}%`,
+			trend:
+				index === 0
+					? "+12%"
+					: index === 1
+						? "+7%"
+						: index === 2
+							? "+4%"
+							: "-2%",
+		};
+	});
 }
 
 function getFaqTotal() {
-  return getFilteredFaqAnalytics().reduce((sum, item) => sum + item.asked, 0);
+	return getFilteredFaqAnalytics().reduce((sum, item) => sum + item.asked, 0);
 }
 
 function renderFaqList() {
-  return getFilteredFaqAnalytics()
-    .map(
-      (item, index) => `
+	return getFilteredFaqAnalytics()
+		.map(
+			(item, index) => `
         <article>
           <div>
             <span>${index + 1}</span>
@@ -1304,246 +1542,274 @@ function renderFaqList() {
           </dl>
         </article>
       `,
-    )
-    .join("");
+		)
+		.join("");
 }
 
 function renderDashboardFilter(name, label) {
-  return `
+	return `
     <label class="dashboard-filter">
       <span>${escapeHtml(label)}</span>
       <select data-dashboard-filter="${escapeHtml(name)}">
         ${dashboardFilterOptions[name]
-          .map(
-            (option) => `
+					.map(
+						(option) => `
               <option value="${escapeHtml(option.value)}" ${dashboardFilters[name] === option.value ? "selected" : ""}>
                 ${escapeHtml(option.label)}
               </option>
             `,
-          )
-          .join("")}
+					)
+					.join("")}
       </select>
     </label>
   `;
 }
 
 function getDashboardFilterLabel(name) {
-  return (
-    dashboardFilterOptions[name].find((option) => option.value === dashboardFilters[name])?.label ||
-    dashboardFilters[name]
-  );
+	return (
+		dashboardFilterOptions[name].find(
+			(option) => option.value === dashboardFilters[name],
+		)?.label || dashboardFilters[name]
+	);
 }
 
 function destroyAdminCharts() {
-  adminCharts.forEach((chart) => chart.destroy());
-  adminCharts = [];
-  if (reportInsightChart) {
-    reportInsightChart.destroy();
-    reportInsightChart = null;
-  }
+	adminCharts.forEach((chart) => chart.destroy());
+	adminCharts = [];
+	if (reportInsightChart) {
+		reportInsightChart.destroy();
+		reportInsightChart = null;
+	}
 }
 
 function renderAdminCharts() {
-  destroyAdminCharts();
-  renderFaqCharts();
-  renderReportInsightChart();
-  bindDashboardReportFilters();
+	destroyAdminCharts();
+	renderFaqCharts();
+	renderReportInsightChart();
+	bindDashboardReportFilters();
 }
 
 function renderFaqCharts() {
-  if (!window.Chart) return;
+	if (!window.Chart) return;
 
-  const volumeCanvas = document.querySelector("#faqVolumeChart");
-  const answerRateCanvas = document.querySelector("#answerRateChart");
-  if (!volumeCanvas || !answerRateCanvas) return;
-  adminCharts.forEach((chart) => chart.destroy());
-  adminCharts = [];
+	const volumeCanvas = document.querySelector("#faqVolumeChart");
+	const answerRateCanvas = document.querySelector("#answerRateChart");
+	if (!volumeCanvas || !answerRateCanvas) return;
+	adminCharts.forEach((chart) => chart.destroy());
+	adminCharts = [];
 
-  const theme = {
-    navy: "#000060",
-    blue: "#165eda",
-    orange: "#e4761b",
-    grid: "rgba(217, 225, 236, 0.8)",
-    text: "#667085",
-  };
-  const analytics = getFilteredFaqAnalytics();
+	const theme = {
+		navy: "#000060",
+		blue: "#165eda",
+		orange: "#e4761b",
+		grid: "rgba(217, 225, 236, 0.8)",
+		text: "#667085",
+	};
+	const analytics = getFilteredFaqAnalytics();
 
-  adminCharts.push(
-    new Chart(volumeCanvas, {
-      type: "bar",
-      data: {
-        labels: analytics.map((item) => item.question.replace("?", "")),
-        datasets: [
-          {
-            label: "Times asked",
-            data: analytics.map((item) => item.asked),
-            backgroundColor: [theme.navy, theme.blue, theme.orange, "#9fb7df"],
-            borderRadius: 8,
-            borderSkipped: false,
-          },
-        ],
-      },
-      options: {
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              label: (context) => `${context.raw} employee questions`,
-            },
-          },
-        },
-        scales: {
-          x: {
-            grid: { display: false },
-            ticks: { color: theme.text, maxRotation: 0, callback: (_value, index) => `Q${index + 1}` },
-          },
-          y: {
-            beginAtZero: true,
-            grid: { color: theme.grid },
-            ticks: { color: theme.text, precision: 0 },
-          },
-        },
-      },
-    }),
-  );
+	adminCharts.push(
+		new Chart(volumeCanvas, {
+			type: "bar",
+			data: {
+				labels: analytics.map((item) => item.question.replace("?", "")),
+				datasets: [
+					{
+						label: "Times asked",
+						data: analytics.map((item) => item.asked),
+						backgroundColor: [theme.navy, theme.blue, theme.orange, "#9fb7df"],
+						borderRadius: 8,
+						borderSkipped: false,
+					},
+				],
+			},
+			options: {
+				maintainAspectRatio: false,
+				plugins: {
+					legend: { display: false },
+					tooltip: {
+						callbacks: {
+							label: (context) => `${context.raw} employee questions`,
+						},
+					},
+				},
+				scales: {
+					x: {
+						grid: { display: false },
+						ticks: {
+							color: theme.text,
+							maxRotation: 0,
+							callback: (_value, index) => `Q${index + 1}`,
+						},
+					},
+					y: {
+						beginAtZero: true,
+						grid: { color: theme.grid },
+						ticks: { color: theme.text, precision: 0 },
+					},
+				},
+			},
+		}),
+	);
 
-  const answered = analytics.reduce((sum, item) => sum + item.answered, 0);
-  const unanswered = analytics.reduce((sum, item) => sum + item.unanswered, 0);
+	const answered = analytics.reduce((sum, item) => sum + item.answered, 0);
+	const unanswered = analytics.reduce((sum, item) => sum + item.unanswered, 0);
 
-  adminCharts.push(
-    new Chart(answerRateCanvas, {
-      type: "doughnut",
-      data: {
-        labels: ["Answered", "Unanswered"],
-        datasets: [
-          {
-            data: [answered, unanswered],
-            backgroundColor: [theme.navy, theme.orange],
-            borderColor: "#ffffff",
-            borderWidth: 4,
-          },
-        ],
-      },
-      options: {
-        cutout: "68%",
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: "bottom",
-            labels: { color: theme.text, boxWidth: 10, boxHeight: 10 },
-          },
-        },
-      },
-    }),
-  );
+	adminCharts.push(
+		new Chart(answerRateCanvas, {
+			type: "doughnut",
+			data: {
+				labels: ["Answered", "Unanswered"],
+				datasets: [
+					{
+						data: [answered, unanswered],
+						backgroundColor: [theme.navy, theme.orange],
+						borderColor: "#ffffff",
+						borderWidth: 4,
+					},
+				],
+			},
+			options: {
+				cutout: "68%",
+				maintainAspectRatio: false,
+				plugins: {
+					legend: {
+						position: "bottom",
+						labels: { color: theme.text, boxWidth: 10, boxHeight: 10 },
+					},
+				},
+			},
+		}),
+	);
 }
 
 function renderReportInsightChart() {
-  if (!window.Chart) return;
+	if (!window.Chart) return;
 
-  const canvas = document.querySelector("#reportInsightChart");
-  const title = document.querySelector("#reportInsightTitle");
-  const summary = document.querySelector("#reportInsightSummary");
-  if (!canvas || !title || !summary) return;
+	const canvas = document.querySelector("#reportInsightChart");
+	const title = document.querySelector("#reportInsightTitle");
+	const summary = document.querySelector("#reportInsightSummary");
+	if (!canvas || !title || !summary) return;
 
-  if (reportInsightChart) {
-    reportInsightChart.destroy();
-    reportInsightChart = null;
-  }
+	if (reportInsightChart) {
+		reportInsightChart.destroy();
+		reportInsightChart = null;
+	}
 
-  const theme = {
-    navy: "#000060",
-    blue: "#165eda",
-    orange: "#e4761b",
-    grid: "rgba(217, 225, 236, 0.8)",
-    text: "#667085",
-  };
-  const insight = reportInsightConfig[dashboardFilters.reportInsight] || reportInsightConfig.attrition;
-  const data = getSelectedWorkforceData();
-  const context = `${getDashboardFilterLabel("region")} · ${getDashboardFilterLabel("businessUnit")} · ${getDashboardFilterLabel("time")}`;
-  const chartLabels = insight.metric === "gender" ? ["Women", "Men", "Non-disclosed"] : data.labels;
-  const chartData = insight.metric === "gender" ? data.gender : data[insight.metric];
+	const theme = {
+		navy: "#000060",
+		blue: "#165eda",
+		orange: "#e4761b",
+		grid: "rgba(217, 225, 236, 0.8)",
+		text: "#667085",
+	};
+	const insight =
+		reportInsightConfig[dashboardFilters.reportInsight] ||
+		reportInsightConfig.attrition;
+	const data = getSelectedWorkforceData();
+	const context = `${getDashboardFilterLabel("region")} · ${getDashboardFilterLabel("businessUnit")} · ${getDashboardFilterLabel("time")}`;
+	const chartLabels =
+		insight.metric === "gender"
+			? ["Women", "Men", "Non-disclosed"]
+			: data.labels;
+	const chartData =
+		insight.metric === "gender" ? data.gender : data[insight.metric];
 
-  title.textContent = insight.title;
-  summary.textContent = `${insight.summary} ${context}.`;
+	title.textContent = insight.title;
+	summary.textContent = `${insight.summary} ${context}.`;
 
-  const sharedOptions = {
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: insight.chartType === "pie", position: "bottom", labels: { color: theme.text } },
-      tooltip: {
-        callbacks: {
-          label: (context) => `${context.dataset.label || context.label}: ${context.raw}${insight.suffix}`,
-        },
-      },
-    },
-  };
+	const sharedOptions = {
+		maintainAspectRatio: false,
+		plugins: {
+			legend: {
+				display: insight.chartType === "pie",
+				position: "bottom",
+				labels: { color: theme.text },
+			},
+			tooltip: {
+				callbacks: {
+					label: (context) =>
+						`${context.dataset.label || context.label}: ${context.raw}${insight.suffix}`,
+				},
+			},
+		},
+	};
 
-  const scaleOptions =
-    insight.chartType === "pie"
-      ? {}
-      : {
-          scales: {
-            x: { grid: { display: false }, ticks: { color: theme.text } },
-            y: { beginAtZero: true, grid: { color: theme.grid }, ticks: { color: theme.text } },
-          },
-        };
+	const scaleOptions =
+		insight.chartType === "pie"
+			? {}
+			: {
+					scales: {
+						x: { grid: { display: false }, ticks: { color: theme.text } },
+						y: {
+							beginAtZero: true,
+							grid: { color: theme.grid },
+							ticks: { color: theme.text },
+						},
+					},
+				};
 
-  reportInsightChart = new Chart(canvas, {
-    type: insight.chartType,
-    data: {
-      labels: chartLabels,
-      datasets: [
-        {
-          label: insight.chartLabel,
-          data: chartData,
-          backgroundColor:
-            insight.chartType === "pie"
-              ? [theme.navy, theme.blue, theme.orange]
-              : [theme.navy, theme.blue, theme.orange, "#9fb7df", "#52a3a7", "#ffc857"],
-          borderColor: insight.chartType === "line" ? theme.blue : "#ffffff",
-          borderWidth: insight.chartType === "pie" ? 4 : 2,
-          borderRadius: insight.chartType === "bar" ? 8 : 0,
-          borderSkipped: false,
-          fill: insight.chartType === "line",
-          tension: 0.35,
-          pointBackgroundColor: theme.blue,
-          pointRadius: 4,
-        },
-      ],
-    },
-    options: { ...sharedOptions, ...scaleOptions },
-  });
+	reportInsightChart = new Chart(canvas, {
+		type: insight.chartType,
+		data: {
+			labels: chartLabels,
+			datasets: [
+				{
+					label: insight.chartLabel,
+					data: chartData,
+					backgroundColor:
+						insight.chartType === "pie"
+							? [theme.navy, theme.blue, theme.orange]
+							: [
+									theme.navy,
+									theme.blue,
+									theme.orange,
+									"#9fb7df",
+									"#52a3a7",
+									"#ffc857",
+								],
+					borderColor: insight.chartType === "line" ? theme.blue : "#ffffff",
+					borderWidth: insight.chartType === "pie" ? 4 : 2,
+					borderRadius: insight.chartType === "bar" ? 8 : 0,
+					borderSkipped: false,
+					fill: insight.chartType === "line",
+					tension: 0.35,
+					pointBackgroundColor: theme.blue,
+					pointRadius: 4,
+				},
+			],
+		},
+		options: { ...sharedOptions, ...scaleOptions },
+	});
 }
 
 function bindDashboardReportFilters() {
-  document.querySelectorAll("[data-dashboard-filter]").forEach((select) => {
-    select.addEventListener("change", (event) => {
-      const name = event.target.dataset.dashboardFilter;
-      dashboardFilters[name] = event.target.value;
-      updateDashboardContent();
-    });
-  });
+	document.querySelectorAll("[data-dashboard-filter]").forEach((select) => {
+		select.addEventListener("change", (event) => {
+			const name = event.target.dataset.dashboardFilter;
+			dashboardFilters[name] = event.target.value;
+			updateDashboardContent();
+		});
+	});
 }
 
 function updateDashboardContent() {
-  const periodBadge = document.querySelector("#reportPeriodBadge");
-  const reportMetrics = document.querySelector("#reportMetrics");
-  const faqTotalBadge = document.querySelector("#faqTotalBadge");
-  const faqList = document.querySelector("#faqList");
+	const periodBadge = document.querySelector("#reportPeriodBadge");
+	const reportMetrics = document.querySelector("#reportMetrics");
+	const faqTotalBadge = document.querySelector("#faqTotalBadge");
+	const faqList = document.querySelector("#faqList");
 
-  if (periodBadge) periodBadge.textContent = getDashboardFilterLabel("time");
-  if (reportMetrics) reportMetrics.innerHTML = renderWorkforceMetrics();
-  if (faqTotalBadge) faqTotalBadge.textContent = `${getFaqTotal()} total queries`;
-  if (faqList) faqList.innerHTML = renderFaqList();
+	if (periodBadge) periodBadge.textContent = getDashboardFilterLabel("time");
+	if (reportMetrics) reportMetrics.innerHTML = renderWorkforceMetrics();
+	if (faqTotalBadge)
+		faqTotalBadge.textContent = `${getFaqTotal()} total queries`;
+	if (faqList) faqList.innerHTML = renderFaqList();
 
-  renderFaqCharts();
-  renderReportInsightChart();
+	renderFaqCharts();
+	renderReportInsightChart();
 }
 
 function renderDocumentRow(document, active) {
-  return `
+	return `
     <article class="document-row ${active ? "active" : ""}" data-id="${escapeHtml(document.id)}">
       <button type="button" data-admin-action="select" data-id="${escapeHtml(document.id)}">
         <span>${escapeHtml(document.title)}</span>
@@ -1559,140 +1825,172 @@ function renderDocumentRow(document, active) {
 }
 
 function bindAdminEvents() {
-  const conversationSearch = document.querySelector("#conversationSearch");
-  const conversationFilter = document.querySelector("#conversationFilter");
-  const conversationList = document.querySelector("#conversationList");
-  const userTable = document.querySelector(".user-table");
-  const knowledgeState = document.querySelector("#knowledgeState");
-  const assistantForm = document.querySelector("#dashboardAssistantForm");
-  const assistantInput = document.querySelector("#dashboardAssistantInput");
-  const assistantThread = document.querySelector("#dashboardAssistantThread");
-  const assistant = document.querySelector(".dashboard-assistant");
-  const assistantToggle = document.querySelector("#dashboardAssistantToggle");
+	const conversationSearch = document.querySelector("#conversationSearch");
+	const conversationFilter = document.querySelector("#conversationFilter");
+	const conversationList = document.querySelector("#conversationList");
+	const userTable = document.querySelector(".user-table");
+	const knowledgeState = document.querySelector("#knowledgeState");
+	const assistantForm = document.querySelector("#dashboardAssistantForm");
+	const assistantInput = document.querySelector("#dashboardAssistantInput");
+	const assistantThread = document.querySelector("#dashboardAssistantThread");
+	const assistant = document.querySelector(".dashboard-assistant");
+	const assistantToggle = document.querySelector("#dashboardAssistantToggle");
 
-  function applyConversationFilters() {
-    const query = conversationSearch.value.toLowerCase();
-    const status = conversationFilter.value;
-    conversationList.querySelectorAll(".conversation-row").forEach((row) => {
-      const matchesQuery = row.dataset.query.includes(query);
-      const matchesStatus =
-        status === "all" ||
-        (status === "failed" && ["unanswered", "low-confidence"].includes(row.dataset.status)) ||
-        (status === "escalated" && row.dataset.status === "escalated") ||
-        (status === "low" && row.dataset.status === "low-confidence");
-      row.hidden = !(matchesQuery && matchesStatus);
-    });
-  }
+	function applyConversationFilters() {
+		const query = conversationSearch.value.toLowerCase();
+		const status = conversationFilter.value;
+		conversationList.querySelectorAll(".conversation-row").forEach((row) => {
+			const matchesQuery = row.dataset.query.includes(query);
+			const matchesStatus =
+				status === "all" ||
+				(status === "failed" &&
+					["unanswered", "low-confidence"].includes(row.dataset.status)) ||
+				(status === "escalated" && row.dataset.status === "escalated") ||
+				(status === "low" && row.dataset.status === "low-confidence");
+			row.hidden = !(matchesQuery && matchesStatus);
+		});
+	}
 
-  conversationSearch.addEventListener("input", applyConversationFilters);
-  conversationFilter.addEventListener("change", applyConversationFilters);
+	conversationSearch.addEventListener("input", applyConversationFilters);
+	conversationFilter.addEventListener("change", applyConversationFilters);
 
-  userTable.addEventListener("change", (event) => {
-    const roleSelect = event.target.closest("[data-user-role]");
-    if (!roleSelect) return;
-    const user = adminUsers.find((item) => item.id === roleSelect.dataset.userRole);
-    if (user) {
-      user.role = roleSelect.value;
-    }
-  });
+	userTable.addEventListener("change", (event) => {
+		const roleSelect = event.target.closest("[data-user-role]");
+		if (!roleSelect) return;
+		const user = adminUsers.find(
+			(item) => item.id === roleSelect.dataset.userRole,
+		);
+		if (user) {
+			user.role = roleSelect.value;
+		}
+	});
 
-  document.querySelector(".admin-screen").addEventListener("click", (event) => {
-    const actionButton = event.target.closest("[data-admin-action]");
-    if (!actionButton) return;
-    const action = actionButton.dataset.adminAction;
-    const id = actionButton.dataset.id;
+	document.querySelector(".admin-screen").addEventListener("click", (event) => {
+		const actionButton = event.target.closest("[data-admin-action]");
+		if (!actionButton) return;
+		const action = actionButton.dataset.adminAction;
+		const id = actionButton.dataset.id;
 
-    if (action === "preview") {
-      openDocumentPreview(documents.find((document) => document.id === id));
-    }
+		if (action === "preview") {
+			openDocumentPreview(documents.find((document) => document.id === id));
+		}
 
-    if (action === "toggle-user") {
-      const user = adminUsers.find((item) => item.id === id);
-      if (!user) return;
-      user.status = user.status === "Enabled" ? "Disabled" : "Enabled";
-      userTable.innerHTML = adminUsers.map(renderAdminUser).join("");
-    }
+		if (action === "toggle-user") {
+			const user = adminUsers.find((item) => item.id === id);
+			if (!user) return;
+			user.status = user.status === "Enabled" ? "Disabled" : "Enabled";
+			userTable.innerHTML = adminUsers.map(renderAdminUser).join("");
+		}
 
-    if (action === "refresh-redis") {
-      knowledgeState.textContent = "Redis content refreshed from policy and workforce datasets.";
-    }
+		if (action === "refresh-redis") {
+			knowledgeState.textContent =
+				"Redis content refreshed from policy and workforce datasets.";
+		}
 
-    if (action === "reindex") {
-      knowledgeState.textContent = "Repository re-index queued. Mock status: all policy embeddings rebuilt.";
-    }
+		if (action === "reindex") {
+			knowledgeState.textContent =
+				"Repository re-index queued. Mock status: all policy embeddings rebuilt.";
+		}
 
-    if (action === "validate") {
-      knowledgeState.textContent = "Document ingestion validated. 6 current, 1 review-soon source detected.";
-    }
-  });
+		if (action === "validate") {
+			knowledgeState.textContent =
+				"Document ingestion validated. 6 current, 1 review-soon source detected.";
+		}
+	});
 
-  assistantToggle.addEventListener("click", () => {
-    dashboardAssistantCollapsed = !dashboardAssistantCollapsed;
-    assistant.classList.toggle("is-collapsed", dashboardAssistantCollapsed);
-    assistantToggle.setAttribute("aria-expanded", String(!dashboardAssistantCollapsed));
-    assistantToggle.setAttribute(
-      "aria-label",
-      dashboardAssistantCollapsed ? "Expand dashboard assistant" : "Collapse dashboard assistant",
-    );
-    const icon = assistantToggle.querySelector("i");
-    icon.classList.toggle("fa-chevron-down", !dashboardAssistantCollapsed);
-    icon.classList.toggle("fa-chevron-up", dashboardAssistantCollapsed);
-  });
+	assistantToggle.addEventListener("click", () => {
+		dashboardAssistantCollapsed = !dashboardAssistantCollapsed;
+		assistant.classList.toggle("is-collapsed", dashboardAssistantCollapsed);
+		assistantToggle.setAttribute(
+			"aria-expanded",
+			String(!dashboardAssistantCollapsed),
+		);
+		assistantToggle.setAttribute(
+			"aria-label",
+			dashboardAssistantCollapsed
+				? "Expand dashboard assistant"
+				: "Collapse dashboard assistant",
+		);
+		const icon = assistantToggle.querySelector("i");
+		icon.classList.toggle("fa-chevron-down", !dashboardAssistantCollapsed);
+		icon.classList.toggle("fa-chevron-up", dashboardAssistantCollapsed);
+	});
 
-  assistantForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const question = assistantInput.value.trim();
-    if (!question) return;
-    assistantInput.value = "";
-    assistantThread.insertAdjacentHTML("beforeend", `<p class="assistant-question">${escapeHtml(question)}</p>`);
-    assistantThread.insertAdjacentHTML(
-      "beforeend",
-      `<p>Redis workforce data is the only warning: leave balance refresh is delayed 18 minutes. Chat Service and escalation routing are healthy.</p>`,
-    );
-    assistantThread.scrollTop = assistantThread.scrollHeight;
-  });
+	assistantForm.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const question = assistantInput.value.trim();
+		if (!question) return;
+		assistantInput.value = "";
+		assistantThread.insertAdjacentHTML(
+			"beforeend",
+			`<p class="assistant-question">${escapeHtml(question)}</p>`,
+		);
+		assistantThread.insertAdjacentHTML(
+			"beforeend",
+			`<p>Redis workforce data is the only warning: leave balance refresh is delayed 18 minutes. Chat Service and escalation routing are healthy.</p>`,
+		);
+		assistantThread.scrollTop = assistantThread.scrollHeight;
+	});
 }
 
 function bindFloatingAssistant(responseText) {
-  const assistantForm = document.querySelector("#dashboardAssistantForm");
-  const assistantInput = document.querySelector("#dashboardAssistantInput");
-  const assistantThread = document.querySelector("#dashboardAssistantThread");
-  const assistant = document.querySelector(".dashboard-assistant");
-  const assistantToggle = document.querySelector("#dashboardAssistantToggle");
-  if (!assistantForm || !assistantInput || !assistantThread || !assistant || !assistantToggle) return;
+	const assistantForm = document.querySelector("#dashboardAssistantForm");
+	const assistantInput = document.querySelector("#dashboardAssistantInput");
+	const assistantThread = document.querySelector("#dashboardAssistantThread");
+	const assistant = document.querySelector(".dashboard-assistant");
+	const assistantToggle = document.querySelector("#dashboardAssistantToggle");
+	if (
+		!assistantForm ||
+		!assistantInput ||
+		!assistantThread ||
+		!assistant ||
+		!assistantToggle
+	)
+		return;
 
-  assistantToggle.addEventListener("click", () => {
-    dashboardAssistantCollapsed = !dashboardAssistantCollapsed;
-    assistant.classList.toggle("is-collapsed", dashboardAssistantCollapsed);
-    assistantToggle.setAttribute("aria-expanded", String(!dashboardAssistantCollapsed));
-    assistantToggle.setAttribute(
-      "aria-label",
-      dashboardAssistantCollapsed ? "Expand dashboard assistant" : "Collapse dashboard assistant",
-    );
-    const icon = assistantToggle.querySelector("i");
-    icon.classList.toggle("fa-chevron-down", !dashboardAssistantCollapsed);
-    icon.classList.toggle("fa-chevron-up", dashboardAssistantCollapsed);
-  });
+	assistantToggle.addEventListener("click", () => {
+		dashboardAssistantCollapsed = !dashboardAssistantCollapsed;
+		assistant.classList.toggle("is-collapsed", dashboardAssistantCollapsed);
+		assistantToggle.setAttribute(
+			"aria-expanded",
+			String(!dashboardAssistantCollapsed),
+		);
+		assistantToggle.setAttribute(
+			"aria-label",
+			dashboardAssistantCollapsed
+				? "Expand dashboard assistant"
+				: "Collapse dashboard assistant",
+		);
+		const icon = assistantToggle.querySelector("i");
+		icon.classList.toggle("fa-chevron-down", !dashboardAssistantCollapsed);
+		icon.classList.toggle("fa-chevron-up", dashboardAssistantCollapsed);
+	});
 
-  assistantForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const question = assistantInput.value.trim();
-    if (!question) return;
-    assistantInput.value = "";
-    assistantThread.insertAdjacentHTML("beforeend", `<p class="assistant-question">${escapeHtml(question)}</p>`);
-    assistantThread.insertAdjacentHTML("beforeend", `<p>${escapeHtml(responseText)}</p>`);
-    assistantThread.scrollTop = assistantThread.scrollHeight;
-  });
+	assistantForm.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const question = assistantInput.value.trim();
+		if (!question) return;
+		assistantInput.value = "";
+		assistantThread.insertAdjacentHTML(
+			"beforeend",
+			`<p class="assistant-question">${escapeHtml(question)}</p>`,
+		);
+		assistantThread.insertAdjacentHTML(
+			"beforeend",
+			`<p>${escapeHtml(responseText)}</p>`,
+		);
+		assistantThread.scrollTop = assistantThread.scrollHeight;
+	});
 }
 
 function openDocumentPreview(sourceDocument) {
-  if (!sourceDocument) return;
-  const existing = window.document.querySelector(".modal-backdrop");
-  if (existing) existing.remove();
+	if (!sourceDocument) return;
+	const existing = window.document.querySelector(".modal-backdrop");
+	if (existing) existing.remove();
 
-  const modal = window.document.createElement("section");
-  modal.className = "modal-backdrop";
-  modal.innerHTML = `
+	const modal = window.document.createElement("section");
+	modal.className = "modal-backdrop";
+	modal.innerHTML = `
     <div class="document-modal" role="dialog" aria-modal="true" aria-label="${escapeHtml(sourceDocument.title)} preview">
       <header>
         <div>
@@ -1717,26 +2015,26 @@ function openDocumentPreview(sourceDocument) {
       </div>
     </div>
   `;
-  window.document.body.append(modal);
-  modal.querySelector("[data-modal-close]").focus();
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal || event.target.closest("[data-modal-close]")) {
-      modal.remove();
-    }
-  });
+	window.document.body.append(modal);
+	modal.querySelector("[data-modal-close]").focus();
+	modal.addEventListener("click", (event) => {
+		if (event.target === modal || event.target.closest("[data-modal-close]")) {
+			modal.remove();
+		}
+	});
 }
 
 function closeActiveModal() {
-  const existing = window.document.querySelector(".modal-backdrop");
-  if (existing) existing.remove();
+	const existing = window.document.querySelector(".modal-backdrop");
+	if (existing) existing.remove();
 }
 
 function openPoshIncidentDialog() {
-  closeActiveModal();
+	closeActiveModal();
 
-  const modal = window.document.createElement("section");
-  modal.className = "modal-backdrop";
-  modal.innerHTML = `
+	const modal = window.document.createElement("section");
+	modal.className = "modal-backdrop";
+	modal.innerHTML = `
     <div class="document-modal incident-modal" role="dialog" aria-modal="true" aria-labelledby="poshIncidentTitle">
       <header>
         <div>
@@ -1767,25 +2065,25 @@ function openPoshIncidentDialog() {
     </div>
   `;
 
-  window.document.body.append(modal);
-  const form = modal.querySelector("#poshIncidentForm");
-  const textarea = modal.querySelector("#poshIncidentNarrative");
-  textarea.focus();
+	window.document.body.append(modal);
+	const form = modal.querySelector("#poshIncidentForm");
+	const textarea = modal.querySelector("#poshIncidentNarrative");
+	textarea.focus();
 
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal || event.target.closest("[data-modal-close]")) {
-      modal.remove();
-    }
-  });
+	modal.addEventListener("click", (event) => {
+		if (event.target === modal || event.target.closest("[data-modal-close]")) {
+			modal.remove();
+		}
+	});
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!textarea.value.trim()) {
-      textarea.focus();
-      return;
-    }
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		if (!textarea.value.trim()) {
+			textarea.focus();
+			return;
+		}
 
-    modal.querySelector(".incident-modal").innerHTML = `
+		modal.querySelector(".incident-modal").innerHTML = `
       <div class="incident-confirmation" role="status">
         <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
         <h2>Email sent to Indiaposh@russellinvestments.com</h2>
@@ -1793,86 +2091,93 @@ function openPoshIncidentDialog() {
         <button type="button" data-modal-close>Close</button>
       </div>
     `;
-    modal.querySelector("[data-modal-close]").focus();
-  });
+		modal.querySelector("[data-modal-close]").focus();
+	});
 }
 
 form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  askQuestion(input.value);
+	event.preventDefault();
+	askQuestion(input.value);
 });
 
 promptButtons.forEach((button) => {
-  button.addEventListener("click", () => askQuestion(button.dataset.question));
+	button.addEventListener("click", () => askQuestion(button.dataset.question));
 });
 
 navButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    showTab(button.dataset.tab);
-  });
+	button.addEventListener("click", () => {
+		showTab(button.dataset.tab);
+	});
 });
 
 document.querySelectorAll("[data-new-chat]").forEach((button) => {
-  button.addEventListener("click", () => {
-    showTab("chat");
-    input.focus();
-  });
+	button.addEventListener("click", () => {
+		showTab("chat");
+		input.focus();
+	});
 });
 
-document.querySelector(".incident-action").addEventListener("click", openPoshIncidentDialog);
+document
+	.querySelector(".incident-action")
+	.addEventListener("click", openPoshIncidentDialog);
 
 historyToggle.addEventListener("click", () => {
-  const collapsed = chatPanel.classList.toggle("history-collapsed");
-  const icon = historyToggle.querySelector("i");
-  icon.classList.toggle("fa-chevron-left", !collapsed);
-  icon.classList.toggle("fa-chevron-right", collapsed);
-  historyToggle.setAttribute("aria-expanded", String(!collapsed));
-  historyToggle.setAttribute("aria-label", collapsed ? "Expand previous chats" : "Collapse previous chats");
+	const collapsed = chatPanel.classList.toggle("history-collapsed");
+	const icon = historyToggle.querySelector("i");
+	icon.classList.toggle("fa-chevron-left", !collapsed);
+	icon.classList.toggle("fa-chevron-right", collapsed);
+	historyToggle.setAttribute("aria-expanded", String(!collapsed));
+	historyToggle.setAttribute(
+		"aria-label",
+		collapsed ? "Expand previous chats" : "Collapse previous chats",
+	);
 });
 
 chatStream.addEventListener("change", (event) => {
-  const helper = event.target.closest(".policy-helper");
-  if (helper) {
-    updateChecklistProgress(helper);
-  }
+	const helper = event.target.closest(".policy-helper");
+	if (helper) {
+		updateChecklistProgress(helper);
+	}
 });
 
 function setProfileMenu(open) {
-  profileMenu.hidden = !open;
-  profileButton.setAttribute("aria-expanded", String(open));
+	profileMenu.hidden = !open;
+	profileButton.setAttribute("aria-expanded", String(open));
 }
 
 profileButton.addEventListener("click", (event) => {
-  event.stopPropagation();
-  setProfileMenu(profileMenu.hidden);
+	event.stopPropagation();
+	setProfileMenu(profileMenu.hidden);
 });
 
 profileMenu.addEventListener("click", (event) => {
-  event.stopPropagation();
-  if (event.target.textContent.trim().toLowerCase() === "logout") {
-    setProfileMenu(false);
-    showTab("chat");
-    chatStream.innerHTML = `
+	event.stopPropagation();
+	if (event.target.textContent.trim().toLowerCase() === "logout") {
+		setProfileMenu(false);
+		showTab("chat");
+		chatStream.innerHTML = `
       <section class="tab-panel">
         <h2>Logged out</h2>
         <p>This is a mock logout state for the prototype. Refresh the page to start again.</p>
       </section>
     `;
-  }
+	}
 });
 
 document.addEventListener("click", () => {
-  setProfileMenu(false);
+	setProfileMenu(false);
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    setProfileMenu(false);
-    profileButton.focus();
-  }
+	if (event.key === "Escape") {
+		setProfileMenu(false);
+		profileButton.focus();
+	}
 });
 
 const initialTab = new URLSearchParams(window.location.search).get("tab");
-if (["chat", "sources", "admin", "dashboards"].includes(initialTab)) {
-  showTab(initialTab);
-}
+showTab(
+	["chat", "sources", "admin", "dashboards"].includes(initialTab)
+		? initialTab
+		: "chat",
+);
