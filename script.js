@@ -10,7 +10,15 @@ const workspace = document.querySelector(".workspace");
 const historyToggle = document.querySelector("#historyToggle");
 
 let activeDocumentId = "parental-leave";
+let dashboardAssistantCollapsed = false;
 let adminCharts = [];
+let reportInsightChart = null;
+const dashboardFilters = {
+  region: "global",
+  businessUnit: "investment",
+  time: "month",
+  reportInsight: "attrition",
+};
 const faqAnalytics = [
   {
     question: "Am I eligible for parental leave?",
@@ -49,6 +57,195 @@ const faqAnalytics = [
     source: "New Joiner Handbook",
   },
 ];
+
+const dashboardFilterOptions = {
+  region: [
+    { value: "global", label: "Global" },
+    { value: "emea", label: "EMEA" },
+    { value: "india", label: "India" },
+    { value: "apac", label: "APAC" },
+    { value: "north-america", label: "North America" },
+  ],
+  businessUnit: [
+    { value: "investment", label: "Investment Division" },
+    { value: "technology", label: "Global Technology" },
+    { value: "solutions", label: "Global Solutions" },
+    { value: "gtm", label: "GTM" },
+    { value: "hr", label: "Global Human Resources" },
+  ],
+  time: [
+    { value: "month", label: "Monthly" },
+    { value: "quarter", label: "Quarterly" },
+    { value: "year", label: "Yearly" },
+  ],
+  reportInsight: [
+    { value: "attrition", label: "Attrition Analysis" },
+    { value: "gender", label: "Gender Diversity" },
+    { value: "headcount", label: "Total headcount" },
+    { value: "hires", label: "New hires" },
+  ],
+};
+
+const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const reportInsightConfig = {
+  attrition: {
+    title: "Attrition Analysis",
+    chartType: "bar",
+    chartLabel: "Attrition rate",
+    summary: "Attrition rate for the selected reporting scope.",
+    metric: "attrition",
+    suffix: "%",
+  },
+  gender: {
+    title: "Gender Diversity",
+    chartType: "pie",
+    chartLabel: "Employees",
+    summary: "Workforce composition by gender representation.",
+    metric: "gender",
+    suffix: "%",
+  },
+  headcount: {
+    title: "Total headcount",
+    chartType: "line",
+    chartLabel: "Employees",
+    summary: "Headcount trend across the selected reporting period.",
+    metric: "headcount",
+    suffix: "",
+  },
+  hires: {
+    title: "New hires",
+    chartType: "bar",
+    chartLabel: "New hires",
+    summary: "New hire volume for the selected reporting period.",
+    metric: "hires",
+    suffix: "",
+  },
+};
+
+const workforceMockData = {
+  investment: {
+    headcount: [312, 316, 319, 323, 328, 331, 334, 338, 342, 345, 349, 352],
+    hires: [6, 8, 7, 9, 11, 10, 8, 9, 12, 10, 9, 11],
+    attrition: [5.8, 6.1, 6.4, 6.2, 6.9, 6.6, 6.4, 6.8, 7.1, 6.9, 6.7, 6.5],
+    women: 42,
+    unansweredBase: 6,
+    queryBase: 126,
+  },
+  technology: {
+    headcount: [256, 262, 268, 274, 281, 288, 294, 301, 309, 315, 321, 328],
+    hires: [10, 12, 11, 13, 15, 14, 13, 15, 16, 14, 13, 15],
+    attrition: [7.2, 7.4, 7.8, 7.5, 8.1, 8.3, 8.0, 8.4, 8.6, 8.2, 8.0, 7.9],
+    women: 38,
+    unansweredBase: 8,
+    queryBase: 118,
+  },
+  solutions: {
+    headcount: [221, 224, 228, 231, 235, 238, 241, 244, 247, 251, 254, 258],
+    hires: [5, 7, 6, 7, 9, 8, 7, 7, 9, 8, 7, 8],
+    attrition: [6.6, 6.8, 7.0, 6.9, 7.3, 7.1, 7.0, 7.2, 7.5, 7.3, 7.1, 6.9],
+    women: 45,
+    unansweredBase: 5,
+    queryBase: 94,
+  },
+  gtm: {
+    headcount: [188, 190, 193, 196, 201, 204, 208, 212, 216, 219, 222, 226],
+    hires: [7, 8, 8, 9, 12, 11, 10, 11, 12, 10, 9, 11],
+    attrition: [8.0, 8.3, 8.7, 8.4, 9.1, 8.8, 8.6, 8.9, 9.4, 9.0, 8.7, 8.5],
+    women: 49,
+    unansweredBase: 7,
+    queryBase: 102,
+  },
+  hr: {
+    headcount: [84, 85, 86, 88, 89, 90, 91, 92, 94, 95, 96, 98],
+    hires: [2, 2, 2, 3, 3, 2, 2, 3, 3, 3, 2, 3],
+    attrition: [4.8, 5.0, 5.1, 4.9, 5.4, 5.2, 5.0, 5.3, 5.5, 5.2, 5.1, 4.9],
+    women: 58,
+    unansweredBase: 3,
+    queryBase: 72,
+  },
+};
+
+const regionFactors = {
+  global: { volume: 1, attrition: 1, diversity: 0 },
+  emea: { volume: 0.72, attrition: 0.94, diversity: 2 },
+  india: { volume: 0.58, attrition: 0.88, diversity: 4 },
+  apac: { volume: 0.66, attrition: 1.05, diversity: 1 },
+  "north-america": { volume: 0.76, attrition: 1.08, diversity: -1 },
+};
+
+const adminUsers = [
+  { id: "u-priya", name: "Priya Gadkari", email: "pgadkari@russellinvestments.com", role: "Admin", status: "Enabled", lastLogin: "Today, 10:42" },
+  { id: "u-amrita", name: "Amrita Shah", email: "amrita.shah@russellinvestments.com", role: "HR", status: "Enabled", lastLogin: "Today, 09:18" },
+  { id: "u-rahul", name: "Rahul Menon", email: "rahul.menon@russellinvestments.com", role: "Manager", status: "Enabled", lastLogin: "Yesterday" },
+  { id: "u-vikram", name: "Vikram Rao", email: "vikram.rao@russellinvestments.com", role: "Executive", status: "Disabled", lastLogin: "Jun 12" },
+];
+
+const conversationLogs = [
+  {
+    id: "c-1048",
+    question: "How do I report a POSH incident?",
+    role: "Employee",
+    status: "Escalated",
+    confidence: "Medium",
+    route: "indiaposh@russellinvestments.com",
+    source: "POSH escalation workflow",
+    time: "11:32",
+  },
+  {
+    id: "c-1047",
+    question: "Can my manager approve regional leave exceptions?",
+    role: "Manager",
+    status: "Low confidence",
+    confidence: "Low",
+    route: "HR manual review",
+    source: "Parental Leave Policy",
+    time: "10:58",
+  },
+  {
+    id: "c-1046",
+    question: "How do I update bank details in Workday?",
+    role: "Employee",
+    status: "Answered",
+    confidence: "High",
+    route: "None",
+    source: "Workday Guidance",
+    time: "10:11",
+  },
+  {
+    id: "c-1045",
+    question: "Show quarterly attrition by department.",
+    role: "HR",
+    status: "Unanswered",
+    confidence: "Low",
+    route: "Analytics dataset missing",
+    source: "No matched report",
+    time: "09:44",
+  },
+];
+
+const adminServices = [
+  { name: "Authentication", state: "Healthy", detail: "Password auth responding in 114 ms" },
+  { name: "Redis policies", state: "Healthy", detail: "7 policy documents available" },
+  { name: "Redis workforce data", state: "Warning", detail: "Leave balance refresh delayed 18 min" },
+  { name: "Chat Service", state: "Healthy", detail: "p95 response 3.8 sec" },
+  { name: "RAG Engine", state: "Healthy", detail: "Source attribution enabled" },
+  { name: "Email escalation", state: "Healthy", detail: "HR and POSH routing online" },
+];
+
+const feedbackItems = [
+  { id: "f-201", score: "Negative", comment: "Answer missed regional leave exception.", owner: "HR Ops", status: "Open" },
+  { id: "f-200", score: "Positive", comment: "Workday address update steps were clear.", owner: "HR Service Centre", status: "Reviewed" },
+  { id: "f-199", score: "Negative", comment: "Expense deadline answer needs source date.", owner: "Finance Ops", status: "Open" },
+];
+
+const escalationItems = [
+  { id: "e-118", type: "POSH", route: "indiaposh@russellinvestments.com", status: "Routed", detail: "Sensitive incident text hidden" },
+  { id: "e-117", type: "HR Service Centre", route: "hrsvc@russellinvestments.com", status: "Pending review", detail: "Policy confidence below threshold" },
+  { id: "e-116", type: "HR Operations", route: "HR manual queue", status: "Assigned", detail: "Repeated unanswered topic" },
+];
+
+const adminRoles = ["Employee", "Manager", "HR", "Executive", "Admin"];
 let documents = [
   {
     id: "parental-leave",
@@ -380,19 +577,20 @@ async function askQuestion(question) {
 }
 
 function showTab(tab) {
+  const isReportPage = tab === "admin" || tab === "dashboards";
   setActiveTab(tab);
-  chatPanel.classList.toggle("admin-mode", tab === "admin");
+  chatPanel.classList.toggle("admin-mode", isReportPage);
   chatPanel.classList.toggle("utility-mode", tab !== "chat");
-  workspace.classList.toggle("admin-workspace", tab === "admin");
-  document.body.classList.toggle("page-scroll", tab === "admin");
-  document.querySelector(".app-frame").classList.toggle("page-scroll-frame", tab === "admin");
+  workspace.classList.toggle("admin-workspace", isReportPage);
+  document.body.classList.toggle("page-scroll", isReportPage);
+  document.querySelector(".app-frame").classList.toggle("page-scroll-frame", isReportPage);
   chatStream.innerHTML = "";
 
   if (tab === "chat") {
     chatStream.innerHTML = `
       <section class="empty-state" id="emptyState">
         <span>AskRIA</span>
-        <h1>Ask a policy question.</h1>
+        <h1>Hi Priya, how can I help you today?</h1>
         <p>Searches HR policies and documents, then answers with citations.</p>
         <div class="quick-prompts">
           <button type="button" data-question="Am I eligible for parental leave as a new joiner?">Parental leave eligibility</button>
@@ -409,6 +607,11 @@ function showTab(tab) {
 
   if (tab === "admin") {
     renderAdmin();
+    return;
+  }
+
+  if (tab === "dashboards") {
+    renderDashboards();
     return;
   }
 
@@ -536,155 +739,274 @@ function renderSourcePolicy(document) {
   `;
 }
 
-function renderAdmin() {
-  const activeDocument = documents.find((document) => document.id === activeDocumentId) || documents[0];
-  activeDocumentId = activeDocument.id;
-
+function renderDashboards() {
   chatStream.innerHTML = `
     <section class="admin-screen">
-      <div class="admin-hero">
-        <div>
-          <span>Admin interface</span>
-          <h1>Source document control</h1>
-        </div>
-        <button type="button" class="primary-action" data-admin-action="add">Upload file</button>
-      </div>
-
-      <section class="stats-grid" aria-label="Application stats">
-        <article>
-          <span>Queries answered</span>
-          <strong>450</strong>
-          <small>+18% this week</small>
-        </article>
-        <article>
-          <span>Unanswered</span>
-          <strong>32</strong>
-          <small>6.6% needs review</small>
-        </article>
-        <article>
-          <span>Source files</span>
-          <strong>${documents.length}</strong>
-          <small>${documents.filter((doc) => doc.status === "Published").length} published</small>
-        </article>
-        <article>
-          <span>Freshness</span>
-          <strong>${documents.filter((doc) => doc.freshness === "Current").length}/${documents.length}</strong>
-          <small>current documents</small>
-        </article>
-      </section>
-
-      <section class="admin-summary">
-        <article class="faq-panel">
-          <div class="panel-head">
+      <div class="dashboard-shell">
+        <div class="dashboard-main">
+          <div class="admin-hero">
             <div>
-              <h2>Frequently asked questions</h2>
-              <p>Ranked by employee demand across the last 30 days.</p>
-            </div>
-            <span>450 total queries</span>
-          </div>
-          <div class="faq-analytics">
-            <div class="chart-card">
-              <canvas id="faqVolumeChart" aria-label="FAQ volume chart" role="img"></canvas>
-            </div>
-            <div class="chart-card compact-chart">
-              <canvas id="answerRateChart" aria-label="Answer rate chart" role="img"></canvas>
+            <span>HR Workspace</span>
+              <h1>HR Analytics</h1>
             </div>
           </div>
-          <div class="faq-list">
-            ${faqAnalytics
-              .map(
-                (item, index) => `
-                  <article>
-                    <div>
-                      <span>${index + 1}</span>
-                      <p>${escapeHtml(item.question)}</p>
-                      <small>${escapeHtml(item.source)}</small>
-                    </div>
-                    <dl>
-                      <div><dt>Asked</dt><dd>${item.asked}</dd></div>
-                      <div><dt>Frequency</dt><dd>${item.frequency}</dd></div>
-                      <div><dt>Unanswered</dt><dd>${item.unanswered}</dd></div>
-                      <div><dt>Trend</dt><dd>${item.trend}</dd></div>
-                    </dl>
-                  </article>
-                `,
-              )
-              .join("")}
-          </div>
-        </article>
-        <article class="query-panel">
-          <h2>Query health</h2>
-          <p><strong>Top gap:</strong> regional leave exceptions</p>
-          <p><strong>Suggested action:</strong> update parental leave policy FAQ.</p>
-        </article>
-      </section>
 
-      <section class="document-manager">
-        <div class="manager-head">
-          <div>
-            <h2>Database management</h2>
-            <p>Upload, replace, preview, and publish HR policy files.</p>
-          </div>
-          <div class="manager-tools">
-            <input id="documentSearch" type="search" placeholder="Search documents..." />
-            <select id="categoryFilter" aria-label="Filter by category">
-              <option value="all">All categories</option>
-              ${[...new Set(documents.map((doc) => doc.category))]
-                .map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`)
-                .join("")}
-            </select>
-          </div>
+          <section class="stats-grid" aria-label="HR analytics stats">
+            <article>
+              <span>Queries answered</span>
+              <strong>450</strong>
+              <small>+18% this week</small>
+            </article>
+            <article>
+              <span>Unanswered</span>
+              <strong>32</strong>
+              <small>6.6% needs review</small>
+            </article>
+            <article>
+              <span>Source files</span>
+              <strong>${documents.length}</strong>
+              <small>${documents.filter((doc) => doc.status === "Published").length} published</small>
+            </article>
+            <article>
+              <span>Freshness</span>
+              <strong>${documents.filter((doc) => doc.freshness === "Current").length}/${documents.length}</strong>
+              <small>current documents</small>
+            </article>
+          </section>
+
+          <section class="dashboard-filter-panel" aria-label="Workforce report filters">
+            ${renderDashboardFilter("region", "Region")}
+            ${renderDashboardFilter("businessUnit", "Business Unit")}
+            ${renderDashboardFilter("time", "Time")}
+            ${renderDashboardFilter("reportInsight", "Report Insight")}
+          </section>
+
+          <section class="dashboard-report-grid" aria-label="Workforce reporting">
+            <article class="admin-panel report-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Workforce analytics</h2>
+                  <p>Monthly, quarterly, and yearly reporting signals for HR and executive users.</p>
+                </div>
+                <span id="reportPeriodBadge">${escapeHtml(getDashboardFilterLabel("time"))}</span>
+              </div>
+              <div class="report-metrics" id="reportMetrics">
+                ${renderWorkforceMetrics()}
+              </div>
+              <div class="report-chart-block">
+                <div>
+                  <h3 id="reportInsightTitle">Attrition Analysis</h3>
+                  <p id="reportInsightSummary">Attrition rate for the selected reporting scope.</p>
+                </div>
+                <div class="chart-card report-chart-card">
+                  <canvas id="reportInsightChart" aria-label="Selected workforce report chart" role="img"></canvas>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="admin-summary">
+            <article class="faq-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Frequently asked questions</h2>
+                  <p>Ranked by employee demand across the last 30 days.</p>
+                </div>
+                <span id="faqTotalBadge">${getFaqTotal()} total queries</span>
+              </div>
+              <div class="faq-analytics">
+                <div class="chart-card">
+                  <canvas id="faqVolumeChart" aria-label="FAQ volume chart" role="img"></canvas>
+                </div>
+                <div class="chart-card compact-chart">
+                  <canvas id="answerRateChart" aria-label="Answer rate chart" role="img"></canvas>
+                </div>
+              </div>
+              <div class="faq-list" id="faqList">
+                ${renderFaqList()}
+              </div>
+            </article>
+          </section>
         </div>
 
-        <div class="manager-grid">
-          <div class="document-list" id="documentList">
-            ${documents.map((document) => renderDocumentRow(document, document.id === activeDocumentId)).join("")}
+        <aside class="dashboard-assistant ${dashboardAssistantCollapsed ? "is-collapsed" : ""}" aria-label="Dashboard assistant">
+          <header>
+            <div>
+              <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+              <strong>Dashboard assistant</strong>
+            </div>
+            <button
+              class="dashboard-assistant-toggle"
+              id="dashboardAssistantToggle"
+              type="button"
+              aria-label="${dashboardAssistantCollapsed ? "Expand dashboard assistant" : "Collapse dashboard assistant"}"
+              aria-expanded="${String(!dashboardAssistantCollapsed)}"
+            >
+              <i class="fa-solid ${dashboardAssistantCollapsed ? "fa-chevron-up" : "fa-chevron-down"}" aria-hidden="true"></i>
+            </button>
+          </header>
+          <div class="assistant-thread" id="dashboardAssistantThread">
+            <p>Ask about dashboard trends, unanswered questions, policy gaps, or workforce reporting.</p>
           </div>
-
-          <form class="document-editor file-editor" id="documentEditor">
-            <input type="hidden" name="id" value="${escapeHtml(activeDocument.id)}" />
-            <div class="upload-zone">
-              <span>${escapeHtml(activeDocument.fileType)}</span>
-              <strong>${escapeHtml(activeDocument.fileName)}</strong>
-              <small>${escapeHtml(activeDocument.size)} · updated ${escapeHtml(activeDocument.updated)}</small>
-              <label class="file-input-label">
-                Replace uploaded file
-                <input id="policyFileInput" name="file" type="file" accept=".pdf,.doc,.docx,.txt" />
-              </label>
-            </div>
-            <div class="editor-row">
-              <label>
-                Owner
-                <input name="owner" value="${escapeHtml(activeDocument.owner)}" />
-              </label>
-              <label>
-                Status
-                <select name="status">
-                  ${["Published", "Draft", "Archived"]
-                    .map(
-                      (status) =>
-                        `<option value="${status}" ${status === activeDocument.status ? "selected" : ""}>${status}</option>`,
-                    )
-                    .join("")}
-                </select>
-              </label>
-            </div>
-            <label>
-              Category
-              <input name="category" value="${escapeHtml(activeDocument.category)}" />
-            </label>
-            <label>
-              Search summary
-              <textarea name="summary" rows="4">${escapeHtml(activeDocument.summary)}</textarea>
-            </label>
-            <div class="editor-actions">
-              <button type="button" data-admin-action="preview" data-id="${escapeHtml(activeDocument.id)}">Preview</button>
-              <button type="submit">Save file metadata</button>
-            </div>
-            <p class="save-state" id="saveState">Managing uploaded file for ${escapeHtml(activeDocument.title)}</p>
+          <form class="assistant-composer" id="dashboardAssistantForm">
+            <input id="dashboardAssistantInput" type="text" autocomplete="off" placeholder="Ask about trends, gaps, or unanswered questions..." />
+            <button type="submit" aria-label="Send dashboard question">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </button>
           </form>
+        </aside>
+      </div>
+    </section>
+  `;
+
+  bindFloatingAssistant(
+    "Parental leave is the highest-demand policy gap: 126 asks, 7 unanswered, and +14% trend. Update that FAQ first.",
+  );
+  renderAdminCharts();
+}
+
+function renderAdmin() {
+  chatStream.innerHTML = `
+    <section class="admin-screen">
+      <div class="dashboard-shell">
+        <div class="dashboard-main">
+          <div class="admin-hero">
+            <div>
+              <span>Administrator workspace</span>
+              <h1>Admin Console</h1>
+              <p>Manage platform access, troubleshoot Ask RIA, maintain Redis-backed knowledge, and monitor operations.</p>
+            </div>
+          </div>
+
+          <section class="stats-grid admin-kpi-grid" aria-label="Admin operational status">
+            <article>
+              <span>Uptime</span>
+              <strong>99.9%</strong>
+              <small>last 30 days</small>
+            </article>
+            <article>
+              <span>API performance</span>
+              <strong>3.8s</strong>
+              <small>p95 chat response</small>
+            </article>
+            <article>
+              <span>Failed conversations</span>
+              <strong>14</strong>
+              <small>needs review</small>
+            </article>
+            <article>
+              <span>Indexed documents</span>
+              <strong>${documents.length}</strong>
+              <small>${documents.filter((doc) => doc.freshness === "Current").length} current</small>
+            </article>
+          </section>
+
+          <section class="admin-health-strip" aria-label="Integration health">
+            ${adminServices.map(renderServiceStatus).join("")}
+          </section>
+
+          <section class="admin-console-grid">
+            <article class="admin-panel user-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>User management</h2>
+                  <p>Assign roles, permissions, and account access.</p>
+                </div>
+                <span>${adminUsers.length} users</span>
+              </div>
+              <div class="admin-table user-table">
+                ${adminUsers.map(renderAdminUser).join("")}
+              </div>
+            </article>
+
+            <article class="admin-panel log-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Conversation troubleshooting</h2>
+                  <p>Search failures, escalations, and low-confidence answers.</p>
+                </div>
+                <span>Live logs</span>
+              </div>
+              <div class="admin-toolbar">
+                <input id="conversationSearch" type="search" placeholder="Search conversations..." />
+                <select id="conversationFilter" aria-label="Filter conversations">
+                  <option value="all">All statuses</option>
+                  <option value="failed">Failed / unanswered</option>
+                  <option value="escalated">Escalated</option>
+                  <option value="low">Low confidence</option>
+                </select>
+              </div>
+              <div class="conversation-list" id="conversationList">
+                ${conversationLogs.map(renderConversationLog).join("")}
+              </div>
+            </article>
+          </section>
+
+          <section class="admin-console-grid lower-grid">
+            <article class="admin-panel knowledge-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Knowledge management</h2>
+                  <p>Refresh Redis, validate ingestion, and re-index policy sources.</p>
+                </div>
+                <span>Redis source</span>
+              </div>
+              <div class="knowledge-actions">
+                <button type="button" data-admin-action="refresh-redis">Refresh Redis content</button>
+                <button type="button" data-admin-action="reindex">Re-index repository</button>
+                <button type="button" data-admin-action="validate">Validate ingestion</button>
+              </div>
+              <p class="save-state" id="knowledgeState">Last Redis refresh completed 12 minutes ago.</p>
+              <div class="knowledge-list">
+                ${documents.map(renderKnowledgeDocument).join("")}
+              </div>
+            </article>
+
+            <article class="admin-panel feedback-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Feedback & escalations</h2>
+                  <p>Review satisfaction signals and routing outcomes.</p>
+                </div>
+                <span>${feedbackItems.filter((item) => item.status === "Open").length} open</span>
+              </div>
+              <div class="feedback-stack">
+                ${feedbackItems.map(renderFeedbackItem).join("")}
+              </div>
+              <div class="escalation-stack">
+                ${escalationItems.map(renderEscalationItem).join("")}
+              </div>
+            </article>
+          </section>
         </div>
-      </section>
+
+        <aside class="dashboard-assistant ${dashboardAssistantCollapsed ? "is-collapsed" : ""}" aria-label="Admin assistant">
+          <header>
+            <div>
+              <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+              <strong>Admin assistant</strong>
+            </div>
+            <button
+              class="dashboard-assistant-toggle"
+              id="dashboardAssistantToggle"
+              type="button"
+              aria-label="${dashboardAssistantCollapsed ? "Expand dashboard assistant" : "Collapse dashboard assistant"}"
+              aria-expanded="${String(!dashboardAssistantCollapsed)}"
+            >
+              <i class="fa-solid ${dashboardAssistantCollapsed ? "fa-chevron-up" : "fa-chevron-down"}" aria-hidden="true"></i>
+            </button>
+          </header>
+          <div class="assistant-thread" id="dashboardAssistantThread">
+            <p>Ask about system health, failed conversations, indexing, access issues, or escalation routing.</p>
+          </div>
+          <form class="assistant-composer" id="dashboardAssistantForm">
+            <input id="dashboardAssistantInput" type="text" autocomplete="off" placeholder="Ask about system health, logs, indexing, or access..." />
+            <button type="submit" aria-label="Send admin question">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </button>
+          </form>
+        </aside>
+      </div>
     </section>
   `;
 
@@ -692,18 +1014,240 @@ function renderAdmin() {
   renderAdminCharts();
 }
 
+function renderServiceStatus(service) {
+  return `
+    <article class="service-status ${service.state.toLowerCase()}">
+      <span></span>
+      <div>
+        <strong>${escapeHtml(service.name)}</strong>
+        <small>${escapeHtml(service.detail)}</small>
+      </div>
+      <em>${escapeHtml(service.state)}</em>
+    </article>
+  `;
+}
+
+function renderAdminUser(user) {
+  return `
+    <article class="admin-row user-row" data-user-id="${escapeHtml(user.id)}">
+      <div>
+        <strong>${escapeHtml(user.name)}</strong>
+        <small>${escapeHtml(user.email)}</small>
+      </div>
+      <select aria-label="Role for ${escapeHtml(user.name)}" data-user-role="${escapeHtml(user.id)}">
+        ${adminRoles.map((role) => `<option value="${role}" ${role === user.role ? "selected" : ""}>${role}</option>`).join("")}
+      </select>
+      <span class="status ${user.status.toLowerCase()}">${escapeHtml(user.status)}</span>
+      <small>${escapeHtml(user.lastLogin)}</small>
+      <button type="button" data-admin-action="toggle-user" data-id="${escapeHtml(user.id)}">
+        ${user.status === "Enabled" ? "Disable" : "Enable"}
+      </button>
+    </article>
+  `;
+}
+
+function renderConversationLog(log) {
+  const statusClass = log.status.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return `
+    <article class="conversation-row" data-status="${escapeHtml(statusClass)}" data-query="${escapeHtml(`${log.question} ${log.role} ${log.status} ${log.route}`.toLowerCase())}">
+      <div>
+        <strong>${escapeHtml(log.question)}</strong>
+        <small>${escapeHtml(log.id)} · ${escapeHtml(log.role)} · ${escapeHtml(log.time)}</small>
+      </div>
+      <span class="status ${escapeHtml(statusClass)}">${escapeHtml(log.status)}</span>
+      <dl>
+        <div><dt>Confidence</dt><dd>${escapeHtml(log.confidence)}</dd></div>
+        <div><dt>Route</dt><dd>${escapeHtml(log.route)}</dd></div>
+        <div><dt>Source</dt><dd>${escapeHtml(log.source)}</dd></div>
+      </dl>
+    </article>
+  `;
+}
+
+function renderKnowledgeDocument(document) {
+  const freshnessClass = document.freshness.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return `
+    <article class="knowledge-row">
+      <div class="policy-filemark">${escapeHtml(document.fileType)}</div>
+      <div>
+        <strong>${escapeHtml(document.title)}</strong>
+        <small>${escapeHtml(document.owner)} · updated ${escapeHtml(document.updated)}</small>
+      </div>
+      <span class="status ${escapeHtml(freshnessClass)}">${escapeHtml(document.freshness)}</span>
+      <button type="button" data-admin-action="preview" data-id="${escapeHtml(document.id)}">Preview</button>
+    </article>
+  `;
+}
+
+function renderFeedbackItem(item) {
+  return `
+    <article class="feedback-row">
+      <span class="status ${item.score.toLowerCase()}">${escapeHtml(item.score)}</span>
+      <div>
+        <strong>${escapeHtml(item.comment)}</strong>
+        <small>${escapeHtml(item.owner)} · ${escapeHtml(item.status)}</small>
+      </div>
+    </article>
+  `;
+}
+
+function renderEscalationItem(item) {
+  return `
+    <article class="escalation-row ${item.type.toLowerCase()}">
+      <div>
+        <strong>${escapeHtml(item.type)} escalation</strong>
+        <small>${escapeHtml(item.detail)}</small>
+      </div>
+      <span>${escapeHtml(item.route)}</span>
+      <em>${escapeHtml(item.status)}</em>
+    </article>
+  `;
+}
+
+function getSelectedMonthIndexes() {
+  if (dashboardFilters.time === "month") return [4];
+  if (dashboardFilters.time === "quarter") return [0, 1, 2];
+  return monthLabels.map((_month, index) => index);
+}
+
+function getSelectedWorkforceData() {
+  const base = workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
+  const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
+  const indexes = getSelectedMonthIndexes();
+
+  const headcount = indexes.map((index) => Math.round(base.headcount[index] * factor.volume));
+  const hires = indexes.map((index) => Math.max(1, Math.round(base.hires[index] * factor.volume)));
+  const attrition = indexes.map((index) => Number((base.attrition[index] * factor.attrition).toFixed(1)));
+  const women = Math.min(64, Math.max(32, Math.round(base.women + factor.diversity)));
+  const labels = indexes.map((index) => monthLabels[index]);
+
+  return {
+    labels,
+    headcount,
+    hires,
+    attrition,
+    gender: [women, 100 - women - 3, 3],
+    totalHeadcount: headcount.at(-1),
+    totalHires: hires.reduce((sum, value) => sum + value, 0),
+    averageAttrition: Number((attrition.reduce((sum, value) => sum + value, 0) / attrition.length).toFixed(1)),
+    women,
+  };
+}
+
+function formatNumber(value) {
+  return Number(value).toLocaleString("en-US");
+}
+
+function renderWorkforceMetrics() {
+  const data = getSelectedWorkforceData();
+  const timeLabel = getDashboardFilterLabel("time");
+  return `
+    <article><span>Total headcount</span><strong>${formatNumber(data.totalHeadcount)}</strong><small>${escapeHtml(timeLabel)} close</small></article>
+    <article><span>New hires</span><strong>${formatNumber(data.totalHires)}</strong><small>${escapeHtml(timeLabel)} total</small></article>
+    <article><span>Attrition</span><strong>${data.averageAttrition}%</strong><small>${escapeHtml(timeLabel)} average</small></article>
+    <article><span>Diversity</span><strong>${data.women}%</strong><small>women representation</small></article>
+  `;
+}
+
+function getFilteredFaqAnalytics() {
+  const base = workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
+  const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
+  const timeFactor = dashboardFilters.time === "month" ? 0.36 : dashboardFilters.time === "quarter" ? 0.62 : 1;
+  const queryScale = (base.queryBase / 126) * factor.volume * timeFactor;
+  const unansweredScale = (base.unansweredBase / 6) * factor.attrition * timeFactor;
+  const totalAsked = faqAnalytics.reduce((sum, item) => sum + item.asked, 0);
+
+  return faqAnalytics.map((item, index) => {
+    const asked = Math.max(8, Math.round(item.asked * queryScale * (1 - index * 0.04)));
+    const unanswered = Math.max(1, Math.round(item.unanswered * unansweredScale));
+    const answered = Math.max(0, asked - unanswered);
+    return {
+      ...item,
+      asked,
+      answered,
+      unanswered,
+      frequency: `${Math.round((asked / Math.max(1, Math.round(totalAsked * queryScale))) * 100)}%`,
+      trend: index === 0 ? "+12%" : index === 1 ? "+7%" : index === 2 ? "+4%" : "-2%",
+    };
+  });
+}
+
+function getFaqTotal() {
+  return getFilteredFaqAnalytics().reduce((sum, item) => sum + item.asked, 0);
+}
+
+function renderFaqList() {
+  return getFilteredFaqAnalytics()
+    .map(
+      (item, index) => `
+        <article>
+          <div>
+            <span>${index + 1}</span>
+            <p>${escapeHtml(item.question)}</p>
+            <small>${escapeHtml(item.source)}</small>
+          </div>
+          <dl>
+            <div><dt>Asked</dt><dd>${item.asked}</dd></div>
+            <div><dt>Frequency</dt><dd>${item.frequency}</dd></div>
+            <div><dt>Unanswered</dt><dd>${item.unanswered}</dd></div>
+            <div><dt>Trend</dt><dd>${item.trend}</dd></div>
+          </dl>
+        </article>
+      `,
+    )
+    .join("");
+}
+
+function renderDashboardFilter(name, label) {
+  return `
+    <label class="dashboard-filter">
+      <span>${escapeHtml(label)}</span>
+      <select data-dashboard-filter="${escapeHtml(name)}">
+        ${dashboardFilterOptions[name]
+          .map(
+            (option) => `
+              <option value="${escapeHtml(option.value)}" ${dashboardFilters[name] === option.value ? "selected" : ""}>
+                ${escapeHtml(option.label)}
+              </option>
+            `,
+          )
+          .join("")}
+      </select>
+    </label>
+  `;
+}
+
+function getDashboardFilterLabel(name) {
+  return (
+    dashboardFilterOptions[name].find((option) => option.value === dashboardFilters[name])?.label ||
+    dashboardFilters[name]
+  );
+}
+
 function destroyAdminCharts() {
   adminCharts.forEach((chart) => chart.destroy());
   adminCharts = [];
+  if (reportInsightChart) {
+    reportInsightChart.destroy();
+    reportInsightChart = null;
+  }
 }
 
 function renderAdminCharts() {
   destroyAdminCharts();
+  renderFaqCharts();
+  renderReportInsightChart();
+  bindDashboardReportFilters();
+}
+
+function renderFaqCharts() {
   if (!window.Chart) return;
 
   const volumeCanvas = document.querySelector("#faqVolumeChart");
   const answerRateCanvas = document.querySelector("#answerRateChart");
   if (!volumeCanvas || !answerRateCanvas) return;
+  adminCharts.forEach((chart) => chart.destroy());
+  adminCharts = [];
 
   const theme = {
     navy: "#000060",
@@ -712,16 +1256,17 @@ function renderAdminCharts() {
     grid: "rgba(217, 225, 236, 0.8)",
     text: "#667085",
   };
+  const analytics = getFilteredFaqAnalytics();
 
   adminCharts.push(
     new Chart(volumeCanvas, {
       type: "bar",
       data: {
-        labels: faqAnalytics.map((item) => item.question.replace("?", "")),
+        labels: analytics.map((item) => item.question.replace("?", "")),
         datasets: [
           {
             label: "Times asked",
-            data: faqAnalytics.map((item) => item.asked),
+            data: analytics.map((item) => item.asked),
             backgroundColor: [theme.navy, theme.blue, theme.orange, "#9fb7df"],
             borderRadius: 8,
             borderSkipped: false,
@@ -753,8 +1298,8 @@ function renderAdminCharts() {
     }),
   );
 
-  const answered = faqAnalytics.reduce((sum, item) => sum + item.answered, 0);
-  const unanswered = faqAnalytics.reduce((sum, item) => sum + item.unanswered, 0);
+  const answered = analytics.reduce((sum, item) => sum + item.answered, 0);
+  const unanswered = analytics.reduce((sum, item) => sum + item.unanswered, 0);
 
   adminCharts.push(
     new Chart(answerRateCanvas, {
@@ -784,6 +1329,109 @@ function renderAdminCharts() {
   );
 }
 
+function renderReportInsightChart() {
+  if (!window.Chart) return;
+
+  const canvas = document.querySelector("#reportInsightChart");
+  const title = document.querySelector("#reportInsightTitle");
+  const summary = document.querySelector("#reportInsightSummary");
+  if (!canvas || !title || !summary) return;
+
+  if (reportInsightChart) {
+    reportInsightChart.destroy();
+    reportInsightChart = null;
+  }
+
+  const theme = {
+    navy: "#000060",
+    blue: "#165eda",
+    orange: "#e4761b",
+    grid: "rgba(217, 225, 236, 0.8)",
+    text: "#667085",
+  };
+  const insight = reportInsightConfig[dashboardFilters.reportInsight] || reportInsightConfig.attrition;
+  const data = getSelectedWorkforceData();
+  const context = `${getDashboardFilterLabel("region")} · ${getDashboardFilterLabel("businessUnit")} · ${getDashboardFilterLabel("time")}`;
+  const chartLabels = insight.metric === "gender" ? ["Women", "Men", "Non-disclosed"] : data.labels;
+  const chartData = insight.metric === "gender" ? data.gender : data[insight.metric];
+
+  title.textContent = insight.title;
+  summary.textContent = `${insight.summary} ${context}.`;
+
+  const sharedOptions = {
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: insight.chartType === "pie", position: "bottom", labels: { color: theme.text } },
+      tooltip: {
+        callbacks: {
+          label: (context) => `${context.dataset.label || context.label}: ${context.raw}${insight.suffix}`,
+        },
+      },
+    },
+  };
+
+  const scaleOptions =
+    insight.chartType === "pie"
+      ? {}
+      : {
+          scales: {
+            x: { grid: { display: false }, ticks: { color: theme.text } },
+            y: { beginAtZero: true, grid: { color: theme.grid }, ticks: { color: theme.text } },
+          },
+        };
+
+  reportInsightChart = new Chart(canvas, {
+    type: insight.chartType,
+    data: {
+      labels: chartLabels,
+      datasets: [
+        {
+          label: insight.chartLabel,
+          data: chartData,
+          backgroundColor:
+            insight.chartType === "pie"
+              ? [theme.navy, theme.blue, theme.orange]
+              : [theme.navy, theme.blue, theme.orange, "#9fb7df", "#52a3a7", "#ffc857"],
+          borderColor: insight.chartType === "line" ? theme.blue : "#ffffff",
+          borderWidth: insight.chartType === "pie" ? 4 : 2,
+          borderRadius: insight.chartType === "bar" ? 8 : 0,
+          borderSkipped: false,
+          fill: insight.chartType === "line",
+          tension: 0.35,
+          pointBackgroundColor: theme.blue,
+          pointRadius: 4,
+        },
+      ],
+    },
+    options: { ...sharedOptions, ...scaleOptions },
+  });
+}
+
+function bindDashboardReportFilters() {
+  document.querySelectorAll("[data-dashboard-filter]").forEach((select) => {
+    select.addEventListener("change", (event) => {
+      const name = event.target.dataset.dashboardFilter;
+      dashboardFilters[name] = event.target.value;
+      updateDashboardContent();
+    });
+  });
+}
+
+function updateDashboardContent() {
+  const periodBadge = document.querySelector("#reportPeriodBadge");
+  const reportMetrics = document.querySelector("#reportMetrics");
+  const faqTotalBadge = document.querySelector("#faqTotalBadge");
+  const faqList = document.querySelector("#faqList");
+
+  if (periodBadge) periodBadge.textContent = getDashboardFilterLabel("time");
+  if (reportMetrics) reportMetrics.innerHTML = renderWorkforceMetrics();
+  if (faqTotalBadge) faqTotalBadge.textContent = `${getFaqTotal()} total queries`;
+  if (faqList) faqList.innerHTML = renderFaqList();
+
+  renderFaqCharts();
+  renderReportInsightChart();
+}
+
 function renderDocumentRow(document, active) {
   return `
     <article class="document-row ${active ? "active" : ""}" data-id="${escapeHtml(document.id)}">
@@ -801,23 +1449,42 @@ function renderDocumentRow(document, active) {
 }
 
 function bindAdminEvents() {
-  const search = document.querySelector("#documentSearch");
-  const filter = document.querySelector("#categoryFilter");
-  const editor = document.querySelector("#documentEditor");
+  const conversationSearch = document.querySelector("#conversationSearch");
+  const conversationFilter = document.querySelector("#conversationFilter");
+  const conversationList = document.querySelector("#conversationList");
+  const userTable = document.querySelector(".user-table");
+  const knowledgeState = document.querySelector("#knowledgeState");
+  const assistantForm = document.querySelector("#dashboardAssistantForm");
+  const assistantInput = document.querySelector("#dashboardAssistantInput");
+  const assistantThread = document.querySelector("#dashboardAssistantThread");
+  const assistant = document.querySelector(".dashboard-assistant");
+  const assistantToggle = document.querySelector("#dashboardAssistantToggle");
 
-  function applyFilters() {
-    const query = search.value.toLowerCase();
-    const category = filter.value;
-    document.querySelectorAll(".document-row").forEach((row) => {
-      const document = documents.find((item) => item.id === row.dataset.id);
-      const matchesQuery = document.title.toLowerCase().includes(query) || document.owner.toLowerCase().includes(query);
-      const matchesCategory = category === "all" || document.category === category;
-      row.hidden = !(matchesQuery && matchesCategory);
+  function applyConversationFilters() {
+    const query = conversationSearch.value.toLowerCase();
+    const status = conversationFilter.value;
+    conversationList.querySelectorAll(".conversation-row").forEach((row) => {
+      const matchesQuery = row.dataset.query.includes(query);
+      const matchesStatus =
+        status === "all" ||
+        (status === "failed" && ["unanswered", "low-confidence"].includes(row.dataset.status)) ||
+        (status === "escalated" && row.dataset.status === "escalated") ||
+        (status === "low" && row.dataset.status === "low-confidence");
+      row.hidden = !(matchesQuery && matchesStatus);
     });
   }
 
-  search.addEventListener("input", applyFilters);
-  filter.addEventListener("change", applyFilters);
+  conversationSearch.addEventListener("input", applyConversationFilters);
+  conversationFilter.addEventListener("change", applyConversationFilters);
+
+  userTable.addEventListener("change", (event) => {
+    const roleSelect = event.target.closest("[data-user-role]");
+    if (!roleSelect) return;
+    const user = adminUsers.find((item) => item.id === roleSelect.dataset.userRole);
+    if (user) {
+      user.role = roleSelect.value;
+    }
+  });
 
   document.querySelector(".admin-screen").addEventListener("click", (event) => {
     const actionButton = event.target.closest("[data-admin-action]");
@@ -825,65 +1492,86 @@ function bindAdminEvents() {
     const action = actionButton.dataset.adminAction;
     const id = actionButton.dataset.id;
 
-    if (action === "select") {
-      activeDocumentId = id;
-      renderAdmin();
-    }
-
     if (action === "preview") {
       openDocumentPreview(documents.find((document) => document.id === id));
     }
 
-    if (action === "add") {
-      const nextId = `document-${documents.length + 1}`;
-      documents = [
-        ...documents,
-        {
-          id: nextId,
-          title: "Uploaded Policy File",
-          owner: "HR Service Centre",
-          category: "General",
-          status: "Draft",
-          updated: "2026-06-16",
-          fileName: "uploaded-policy-file.pdf",
-          fileType: "PDF",
-          size: "0 KB",
-          freshness: "Current",
-          summary: "New uploaded source file awaiting review and indexing.",
-          content: "This preview represents uploaded file content extracted for search indexing.",
-        },
-      ];
-      activeDocumentId = nextId;
-      renderAdmin();
+    if (action === "toggle-user") {
+      const user = adminUsers.find((item) => item.id === id);
+      if (!user) return;
+      user.status = user.status === "Enabled" ? "Disabled" : "Enabled";
+      userTable.innerHTML = adminUsers.map(renderAdminUser).join("");
+    }
+
+    if (action === "refresh-redis") {
+      knowledgeState.textContent = "Redis content refreshed from policy and workforce datasets.";
+    }
+
+    if (action === "reindex") {
+      knowledgeState.textContent = "Repository re-index queued. Mock status: all policy embeddings rebuilt.";
+    }
+
+    if (action === "validate") {
+      knowledgeState.textContent = "Document ingestion validated. 6 current, 1 review-soon source detected.";
     }
   });
 
-  editor.addEventListener("submit", (event) => {
+  assistantToggle.addEventListener("click", () => {
+    dashboardAssistantCollapsed = !dashboardAssistantCollapsed;
+    assistant.classList.toggle("is-collapsed", dashboardAssistantCollapsed);
+    assistantToggle.setAttribute("aria-expanded", String(!dashboardAssistantCollapsed));
+    assistantToggle.setAttribute(
+      "aria-label",
+      dashboardAssistantCollapsed ? "Expand dashboard assistant" : "Collapse dashboard assistant",
+    );
+    const icon = assistantToggle.querySelector("i");
+    icon.classList.toggle("fa-chevron-down", !dashboardAssistantCollapsed);
+    icon.classList.toggle("fa-chevron-up", dashboardAssistantCollapsed);
+  });
+
+  assistantForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const data = new FormData(editor);
-    documents = documents.map((document) => {
-      if (document.id !== data.get("id")) return document;
-      const file = data.get("file");
-      const hasUploadedFile = file && file.name;
-      const nextFileName = hasUploadedFile ? file.name : document.fileName;
-      const extension = nextFileName.split(".").pop().toUpperCase();
-      return {
-        ...document,
-        title: nextFileName.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
-        owner: data.get("owner"),
-        category: data.get("category"),
-        status: data.get("status"),
-        summary: data.get("summary"),
-        fileName: nextFileName,
-        fileType: extension || document.fileType,
-        size: hasUploadedFile ? `${Math.max(1, Math.round(file.size / 1024))} KB` : document.size,
-        updated: "2026-06-16",
-      };
-    });
-    document.querySelector("#saveState").textContent = "Saved uploaded file metadata locally.";
-    document.querySelector(".document-list").innerHTML = documents
-      .map((document) => renderDocumentRow(document, document.id === activeDocumentId))
-      .join("");
+    const question = assistantInput.value.trim();
+    if (!question) return;
+    assistantInput.value = "";
+    assistantThread.insertAdjacentHTML("beforeend", `<p class="assistant-question">${escapeHtml(question)}</p>`);
+    assistantThread.insertAdjacentHTML(
+      "beforeend",
+      `<p>Redis workforce data is the only warning: leave balance refresh is delayed 18 minutes. Chat Service and escalation routing are healthy.</p>`,
+    );
+    assistantThread.scrollTop = assistantThread.scrollHeight;
+  });
+}
+
+function bindFloatingAssistant(responseText) {
+  const assistantForm = document.querySelector("#dashboardAssistantForm");
+  const assistantInput = document.querySelector("#dashboardAssistantInput");
+  const assistantThread = document.querySelector("#dashboardAssistantThread");
+  const assistant = document.querySelector(".dashboard-assistant");
+  const assistantToggle = document.querySelector("#dashboardAssistantToggle");
+  if (!assistantForm || !assistantInput || !assistantThread || !assistant || !assistantToggle) return;
+
+  assistantToggle.addEventListener("click", () => {
+    dashboardAssistantCollapsed = !dashboardAssistantCollapsed;
+    assistant.classList.toggle("is-collapsed", dashboardAssistantCollapsed);
+    assistantToggle.setAttribute("aria-expanded", String(!dashboardAssistantCollapsed));
+    assistantToggle.setAttribute(
+      "aria-label",
+      dashboardAssistantCollapsed ? "Expand dashboard assistant" : "Collapse dashboard assistant",
+    );
+    const icon = assistantToggle.querySelector("i");
+    icon.classList.toggle("fa-chevron-down", !dashboardAssistantCollapsed);
+    icon.classList.toggle("fa-chevron-up", dashboardAssistantCollapsed);
+  });
+
+  assistantForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const question = assistantInput.value.trim();
+    if (!question) return;
+    assistantInput.value = "";
+    assistantThread.insertAdjacentHTML("beforeend", `<p class="assistant-question">${escapeHtml(question)}</p>`);
+    assistantThread.insertAdjacentHTML("beforeend", `<p>${escapeHtml(responseText)}</p>`);
+    assistantThread.scrollTop = assistantThread.scrollHeight;
   });
 }
 
@@ -993,3 +1681,8 @@ document.addEventListener("keydown", (event) => {
     profileButton.focus();
   }
 });
+
+const initialTab = new URLSearchParams(window.location.search).get("tab");
+if (["chat", "sources", "admin", "dashboards"].includes(initialTab)) {
+  showTab(initialTab);
+}
