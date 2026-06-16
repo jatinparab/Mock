@@ -1,88 +1,3 @@
-const policies = [
-  {
-    id: "parental",
-    keywords: ["parental", "maternity", "paternity", "caregiver", "adoption", "child"],
-    answer:
-      "Eligibility depends on your employee category, continuous service period, and whether you are applying as the primary or secondary caregiver.",
-    steps: [
-      "Confirm your employment category.",
-      "Check the minimum continuous service period in the policy.",
-      "Review the notice period and supporting documents before applying.",
-    ],
-    citations: ["Parental Leave Policy, sec. 2.1", "Benefits Guide, p. 14"],
-    checklist: {
-      title: "Parental leave checklist",
-      items: ["Eligible employee type", "Service period met", "Caregiver type selected", "Leave dates ready"],
-    },
-  },
-  {
-    id: "expense",
-    keywords: ["expense", "claim", "reimbursement", "relocation", "receipt", "invoice"],
-    answer:
-      "Expense claims should be submitted with valid receipts, business purpose, and manager approval within the policy window.",
-    steps: [
-      "Attach itemized receipts or invoices.",
-      "Add the business purpose for each claim.",
-      "Submit the claim before the reimbursement deadline.",
-    ],
-    citations: ["Expense Reimbursement Policy, sec. 3", "Travel and Expense Guide, p. 9"],
-    checklist: {
-      title: "Expense claim checklist",
-      items: ["Receipt attached", "Business purpose added", "Manager approval available", "Submitted within policy window"],
-    },
-  },
-  {
-    id: "travel",
-    keywords: ["travel", "flight", "hotel", "booking", "trip", "visa"],
-    answer:
-      "Business travel usually requires pre-approval, policy-compliant booking, and expense submission after the trip.",
-    steps: [
-      "Get manager approval before booking.",
-      "Use preferred booking channels where required.",
-      "Keep receipts for reimbursable expenses.",
-    ],
-    citations: ["Business Travel Policy, sec. 1.2", "Expense Reimbursement Policy, sec. 5"],
-    checklist: {
-      title: "Travel readiness checklist",
-      items: ["Manager approval received", "Policy-compliant booking", "Travel dates confirmed", "Receipts will be retained"],
-    },
-  },
-  {
-    id: "onboarding",
-    keywords: ["onboarding", "new joiner", "joiner", "probation", "first week", "orientation"],
-    answer:
-      "New joiners should complete required onboarding tasks, review key policies, and confirm access to HR and workplace systems.",
-    steps: [
-      "Complete identity, payroll, and mandatory training tasks.",
-      "Review the handbook and conduct policy.",
-      "Confirm benefits enrollment timelines with HR.",
-    ],
-    citations: ["New Joiner Handbook, p. 4", "Code of Conduct, sec. 1"],
-    checklist: {
-      title: "New joiner checklist",
-      items: ["HR profile completed", "Mandatory training started", "Policies reviewed", "Benefits timeline checked"],
-    },
-  },
-  {
-    id: "conduct",
-    keywords: ["conduct", "ethics", "conflict", "harassment", "discipline", "complaint"],
-    answer:
-      "Conduct questions should be checked against the Code of Conduct and, where sensitive, verified with HR before taking action.",
-    steps: [
-      "Identify the relevant conduct category.",
-      "Review the reporting or disclosure process.",
-      "Contact HR if the situation involves a sensitive or urgent concern.",
-    ],
-    citations: ["Code of Conduct, sec. 2", "Workplace Behaviour Policy, sec. 4"],
-  },
-];
-
-const fallback = {
-  answer:
-    "I could not find a strong policy-backed answer in the mock document set. Please reach out to your HRBP or email the HR Service Centre for a confirmed answer.",
-  citations: ["No high-confidence policy match"],
-};
-
 const chatStream = document.querySelector("#chatStream");
 const form = document.querySelector("#chatForm");
 const input = document.querySelector("#questionInput");
@@ -256,25 +171,6 @@ function escapeHtml(value) {
   });
 }
 
-function findPolicy(question) {
-  const normalized = question.toLowerCase();
-  let bestPolicy = null;
-  let bestScore = 0;
-
-  for (const policy of policies) {
-    const score = policy.keywords.reduce((count, keyword) => {
-      return normalized.includes(keyword) ? count + 1 : count;
-    }, 0);
-
-    if (score > bestScore) {
-      bestScore = score;
-      bestPolicy = policy;
-    }
-  }
-
-  return bestScore > 0 ? bestPolicy : null;
-}
-
 function scrollToBottom() {
   chatStream.scrollTop = chatStream.scrollHeight;
 }
@@ -323,69 +219,108 @@ function renderTyping() {
   return typing;
 }
 
-function renderAnswer(policy) {
-  const isFallback = !policy;
-  const data = policy || fallback;
+function renderPlainAnswer(data) {
   const answer = document.createElement("article");
-  answer.className = `message ${isFallback ? "fallback" : "answer"}`;
-
-  const steps = data.steps
-    ? `<ol>${data.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`
-    : "";
-  const citations = data.citations
-    .map((citation) => `<a href="#" aria-label="Citation: ${escapeHtml(citation)}">${escapeHtml(citation)}</a>`)
-    .join("");
-
+  answer.className = "message answer";
+  const rendered = renderMarkdown(data.answer || "AskRIA did not return an answer.");
   answer.innerHTML = `
-    <p>${escapeHtml(data.answer)}</p>
-    ${steps}
-    <div class="citations" aria-label="Citations">${citations}</div>
-    <p class="source-note">${isFallback ? "Needs verification" : "Answered from mock vector document search"}</p>
+    <div class="markdown-body">${rendered}</div>
+    <p class="source-note">${escapeHtml(data.sourceNote || "Answered by AskRIA")}</p>
   `;
   chatStream.append(answer);
-
-  if (policy?.checklist) {
-    renderChecklist(policy.checklist);
-  }
-
   scrollToBottom();
 }
 
-function renderChecklist(checklist) {
-  const helper = document.createElement("article");
-  helper.className = "policy-helper";
-  helper.setAttribute("aria-label", checklist.title);
-  const items = checklist.items
-    .map(
-      (item, index) => `
-        <label>
-          <input type="checkbox" ${index < 2 ? "checked" : ""} />
-          ${escapeHtml(item)}
-        </label>
-      `,
-    )
-    .join("");
-
-  helper.innerHTML = `
-    <div class="helper-title">
-      <span>${escapeHtml(checklist.title)}</span>
-      <small>Interactive</small>
-    </div>
-    ${items}
-    <p class="helper-progress"></p>
-  `;
-  chatStream.append(helper);
-  updateChecklistProgress(helper);
+function renderMarkdown(value) {
+  const raw = window.marked ? marked.parse(value) : escapeHtml(value);
+  return window.DOMPurify ? DOMPurify.sanitize(raw) : raw;
 }
 
-function updateChecklistProgress(helper) {
-  const boxes = [...helper.querySelectorAll("input")];
-  const checked = boxes.filter((box) => box.checked).length;
-  const progress = helper.querySelector(".helper-progress");
-  progress.textContent =
-    checked === boxes.length
-      ? "All checks complete. You are ready to review the policy steps."
-      : `${checked} of ${boxes.length} checks complete.`;
+function createStreamingAnswer() {
+  const answer = document.createElement("article");
+  answer.className = "message answer streaming-answer";
+  answer.innerHTML = `
+    <div class="markdown-body"></div>
+    <p class="source-note">Streaming from AskRIA</p>
+  `;
+  chatStream.append(answer);
+  scrollToBottom();
+  return answer;
+}
+
+function updateStreamingAnswer(answer, text, sourceNote = "Answered by AskRIA") {
+  answer.classList.toggle("streaming-answer", sourceNote === "Streaming from AskRIA");
+  const body = answer.querySelector(".markdown-body");
+  const note = answer.querySelector(".source-note");
+  if (body) {
+    body.innerHTML = renderMarkdown(text || "");
+  }
+  if (note) {
+    note.textContent = sourceNote;
+  }
+  scrollToBottom();
+}
+
+function renderActivityPanel() {
+  const panel = document.createElement("article");
+  panel.className = "activity-panel";
+  panel.setAttribute("aria-label", "AskRIA activity");
+  panel.innerHTML = `
+    <div class="activity-head">
+      <span>AskRIA is working</span>
+      <small>live</small>
+    </div>
+    <div class="activity-events"></div>
+  `;
+  chatStream.append(panel);
+  scrollToBottom();
+  return panel;
+}
+
+function addActivityEvent(panel, event) {
+  const events = panel.querySelector(".activity-events");
+  if (!events) return;
+  const item = document.createElement("div");
+  item.className = `activity-event ${event.kind || "thinking"}`;
+  item.innerHTML = `
+    <span></span>
+    <div>
+      <strong>${escapeHtml(event.label || "Working")}</strong>
+      <small>${escapeHtml(event.detail || "")}</small>
+    </div>
+  `;
+  events.append(item);
+  while (events.children.length > 3) {
+    events.firstElementChild.remove();
+  }
+  [...events.children].forEach((child, index, children) => {
+    child.style.opacity = String(0.46 + (index + 1) / children.length * 0.42);
+  });
+  scrollToBottom();
+}
+
+async function askPolicyServer(question, streamId) {
+  const response = await fetch("/rpc", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: `askria-${Date.now()}`,
+      method: "ask",
+      params: { question, streamId },
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Policy server request failed");
+  }
+
+  const payload = await response.json();
+  if (payload.error) {
+    throw new Error(payload.error.message || "Policy server returned an error");
+  }
+
+  return payload.result;
 }
 
 async function askQuestion(question) {
@@ -394,11 +329,54 @@ async function askQuestion(question) {
 
   input.value = "";
   renderUserMessage(trimmed);
-  const typing = renderTyping();
+  const activityPanel = renderActivityPanel();
+  const streamId = `askria-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  const events = new EventSource(`/events/${streamId}`);
+  let finalText = "";
+  let streamingAnswer = null;
 
-  await new Promise((resolve) => setTimeout(resolve, 650));
-  typing.remove();
-  renderAnswer(findPolicy(trimmed));
+  events.onmessage = (message) => {
+    const event = JSON.parse(message.data);
+    if (event.kind === "final_start") {
+      activityPanel.remove();
+      streamingAnswer = createStreamingAnswer();
+      return;
+    }
+    if (event.kind === "final_delta") {
+      if (!streamingAnswer) {
+        activityPanel.remove();
+        streamingAnswer = createStreamingAnswer();
+      }
+      finalText += event.detail || "";
+      updateStreamingAnswer(streamingAnswer, finalText, "Streaming from AskRIA");
+      return;
+    }
+    if (activityPanel.isConnected) {
+      addActivityEvent(activityPanel, event);
+    }
+  };
+
+  try {
+    const result = await askPolicyServer(trimmed, streamId);
+    events.close();
+    activityPanel.remove();
+    if (streamingAnswer) {
+      updateStreamingAnswer(streamingAnswer, result.answer || finalText || "AskRIA did not return an answer.", result.sourceNote || "Answered by AskRIA");
+    } else {
+      renderPlainAnswer(result);
+    }
+  } catch (error) {
+    events.close();
+    activityPanel.remove();
+    if (streamingAnswer) {
+      updateStreamingAnswer(streamingAnswer, finalText || "AskRIA stopped before returning a complete answer.", "AskRIA bridge error");
+    } else {
+      renderPlainAnswer({
+        answer: "AskRIA is not available right now. Start the Python server and try again.",
+        sourceNote: error.message || "Request failed",
+      });
+    }
+  }
 }
 
 function showTab(tab) {
@@ -419,7 +397,7 @@ function showTab(tab) {
         <div class="quick-prompts">
           <button type="button" data-question="Am I eligible for parental leave as a new joiner?">Parental leave eligibility</button>
           <button type="button" data-question="Can I claim relocation or travel expenses?">Expense rules</button>
-          <button type="button" data-question="What should I complete during onboarding?">New joiner checklist</button>
+          <button type="button" data-question="What should I complete during onboarding?">Onboarding requirements</button>
         </div>
       </section>
     `;
@@ -872,7 +850,7 @@ function bindAdminEvents() {
           size: "0 KB",
           freshness: "Current",
           summary: "New uploaded source file awaiting review and indexing.",
-          content: "This mock preview represents the uploaded file content extracted for search indexing.",
+          content: "This preview represents uploaded file content extracted for search indexing.",
         },
       ];
       activeDocumentId = nextId;
@@ -902,7 +880,7 @@ function bindAdminEvents() {
         updated: "2026-06-16",
       };
     });
-    document.querySelector("#saveState").textContent = "Saved uploaded file metadata locally in mock data.";
+    document.querySelector("#saveState").textContent = "Saved uploaded file metadata locally.";
     document.querySelector(".document-list").innerHTML = documents
       .map((document) => renderDocumentRow(document, document.id === activeDocumentId))
       .join("");
@@ -981,13 +959,6 @@ historyToggle.addEventListener("click", () => {
   historyToggle.setAttribute("aria-label", collapsed ? "Expand previous chats" : "Collapse previous chats");
 });
 
-chatStream.addEventListener("change", (event) => {
-  const helper = event.target.closest(".policy-helper");
-  if (helper) {
-    updateChecklistProgress(helper);
-  }
-});
-
 function setProfileMenu(open) {
   profileMenu.hidden = !open;
   profileButton.setAttribute("aria-expanded", String(open));
@@ -1006,7 +977,7 @@ profileMenu.addEventListener("click", (event) => {
     chatStream.innerHTML = `
       <section class="tab-panel">
         <h2>Logged out</h2>
-        <p>This is a mock logout state for the prototype. Refresh the page to start again.</p>
+        <p>You are logged out. Refresh the page to start again.</p>
       </section>
     `;
   }
