@@ -88,6 +88,8 @@ const dashboardFilterOptions = {
 };
 
 const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const quarterLabels = ["Q1 26", "Q2 26", "Q3 26", "Q4 26"];
+const yearLabels = ["2021", "2022", "2023", "2024", "2025", "2026"];
 
 const reportInsightConfig = {
   attrition: {
@@ -1107,12 +1109,6 @@ function renderEscalationItem(item) {
   `;
 }
 
-function getSelectedMonthIndexes() {
-  if (dashboardFilters.time === "month") return [4];
-  if (dashboardFilters.time === "quarter") return [0, 1, 2];
-  return monthLabels.map((_month, index) => index);
-}
-
 function getBusinessUnitDataset() {
   if (dashboardFilters.businessUnit !== "all") {
     return workforceMockData[dashboardFilters.businessUnit] || workforceMockData.investment;
@@ -1153,16 +1149,64 @@ function getBusinessUnitDataset() {
   };
 }
 
+function average(values) {
+  return values.reduce((sum, value) => sum + value, 0) / Math.max(1, values.length);
+}
+
+function getQuarterlySeries(base, factor) {
+  return quarterLabels.map((label, quarterIndex) => {
+    const start = quarterIndex * 3;
+    const monthIndexes = [start, start + 1, start + 2];
+    const quarterHeadcount = Math.round(base.headcount[monthIndexes.at(-1)] * factor.volume);
+    const quarterHires = monthIndexes.reduce((sum, index) => sum + Math.max(1, Math.round(base.hires[index] * factor.volume)), 0);
+    const quarterAttrition = Number((average(monthIndexes.map((index) => base.attrition[index])) * factor.attrition).toFixed(1));
+
+    return {
+      label,
+      headcount: quarterHeadcount,
+      hires: quarterHires,
+      attrition: quarterAttrition,
+    };
+  });
+}
+
+function getAnnualSeries(base, factor) {
+  const closingHeadcount = base.headcount.at(-1);
+  const annualHires = base.hires.reduce((sum, value) => sum + value, 0);
+  const averageAttrition = average(base.attrition);
+  const headcountGrowth = [0.72, 0.78, 0.84, 0.9, 0.96, 1];
+  const hiresGrowth = [0.62, 0.7, 0.78, 0.9, 1.08, 1.18];
+  const attritionShift = [-1.1, -0.4, 0.5, 1.2, 0.4, 0];
+
+  return yearLabels.map((label, index) => ({
+    label,
+    headcount: Math.round(closingHeadcount * headcountGrowth[index] * factor.volume),
+    hires: Math.max(1, Math.round(annualHires * hiresGrowth[index] * factor.volume)),
+    attrition: Number(Math.max(0.8, averageAttrition * factor.attrition + attritionShift[index]).toFixed(1)),
+  }));
+}
+
 function getSelectedWorkforceData() {
   const base = getBusinessUnitDataset();
   const factor = regionFactors[dashboardFilters.region] || regionFactors.global;
-  const indexes = getSelectedMonthIndexes();
+  const monthlySeries = monthLabels.map((label, index) => ({
+    label,
+    headcount: Math.round(base.headcount[index] * factor.volume),
+    hires: Math.max(1, Math.round(base.hires[index] * factor.volume)),
+    attrition: Number((base.attrition[index] * factor.attrition).toFixed(1)),
+  }));
+  const series =
+    dashboardFilters.time === "quarter"
+      ? getQuarterlySeries(base, factor)
+      : dashboardFilters.time === "year"
+        ? getAnnualSeries(base, factor)
+        : monthlySeries;
 
-  const headcount = indexes.map((index) => Math.round(base.headcount[index] * factor.volume));
-  const hires = indexes.map((index) => Math.max(1, Math.round(base.hires[index] * factor.volume)));
-  const attrition = indexes.map((index) => Number((base.attrition[index] * factor.attrition).toFixed(1)));
   const women = Math.min(75, Math.max(15, factor.womenOverride ?? base.women));
-  const labels = indexes.map((index) => monthLabels[index]);
+  const labels = series.map((item) => item.label);
+  const headcount = series.map((item) => item.headcount);
+  const hires = series.map((item) => item.hires);
+  const attrition = series.map((item) => item.attrition);
 
   return {
     labels,
