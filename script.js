@@ -787,6 +787,12 @@ function renderDashboards() {
             </article>
           </section>
 
+          <div class="admin-hero">
+            <div>
+              <h1>AskRIA Analytics</h1>
+            </div>
+          </div>
+
           <section class="stats-grid" aria-label="HR analytics stats">
             <article>
               <span>Queries answered</span>
