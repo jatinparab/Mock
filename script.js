@@ -1704,6 +1704,77 @@ function openDocumentPreview(sourceDocument) {
   });
 }
 
+function closeActiveModal() {
+  const existing = window.document.querySelector(".modal-backdrop");
+  if (existing) existing.remove();
+}
+
+function openPoshIncidentDialog() {
+  closeActiveModal();
+
+  const modal = window.document.createElement("section");
+  modal.className = "modal-backdrop";
+  modal.innerHTML = `
+    <div class="document-modal incident-modal" role="dialog" aria-modal="true" aria-labelledby="poshIncidentTitle">
+      <header>
+        <div>
+          <span>Confidential report</span>
+          <h2 id="poshIncidentTitle">Report POSH incident</h2>
+        </div>
+        <button type="button" data-modal-close aria-label="Close incident report">Close</button>
+      </header>
+      <form class="incident-form" id="poshIncidentForm">
+        <p>
+          Share only what you are comfortable documenting right now. This report will be routed to the POSH contact shown below.
+        </p>
+        <label>
+          <span>Incident narrative</span>
+          <textarea
+            id="poshIncidentNarrative"
+            required
+            rows="8"
+            placeholder="Describe what happened, when it happened, who was involved, and any immediate support needed."
+          ></textarea>
+        </label>
+        <p class="incident-routing">Route: Indiaposh@russellinvestments.com</p>
+        <div class="incident-actions">
+          <button type="button" data-modal-close>Cancel</button>
+          <button type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  window.document.body.append(modal);
+  const form = modal.querySelector("#poshIncidentForm");
+  const textarea = modal.querySelector("#poshIncidentNarrative");
+  textarea.focus();
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal || event.target.closest("[data-modal-close]")) {
+      modal.remove();
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!textarea.value.trim()) {
+      textarea.focus();
+      return;
+    }
+
+    modal.querySelector(".incident-modal").innerHTML = `
+      <div class="incident-confirmation" role="status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <h2>Email sent to Indiaposh@russellinvestments.com</h2>
+        <p>Your report has been routed to the POSH contact. If there is any immediate safety concern, contact local emergency support or your HR partner directly.</p>
+        <button type="button" data-modal-close>Close</button>
+      </div>
+    `;
+    modal.querySelector("[data-modal-close]").focus();
+  });
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   askQuestion(input.value);
@@ -1725,6 +1796,8 @@ document.querySelectorAll("[data-new-chat]").forEach((button) => {
     input.focus();
   });
 });
+
+document.querySelector(".incident-action").addEventListener("click", openPoshIncidentDialog);
 
 historyToggle.addEventListener("click", () => {
   const collapsed = chatPanel.classList.toggle("history-collapsed");
