@@ -1,5 +1,37 @@
 const policies = [
 	{
+		id: "leave-policy",
+		keywords: [
+			"leave policy",
+			"privilege leave",
+			"casual leave",
+			"sick leave",
+			"time off",
+			"24 pl",
+			"8 cl",
+			"7 sl",
+		],
+		answer:
+			"Employees receive 24 Priviledge Leaves, 8 Casual leaves, and 7 Sick leaves each year. Time off is logged in Workday.",
+		answerHtml:
+			'Employees receive the following leave each year:<br><br><strong>24</strong> Priviledge Leaves<br><strong>8</strong> Casual leaves<br><strong>7</strong> Sick leaves<br><br>For the detailed leave policy, <button class="inline-action-link" type="button" data-open-leave-policy>click here</button>.<br><br>To log your time off, open <a class="inline-action-link" href="https://www.myworkday.com/russellinvestments/" target="_blank" rel="noopener noreferrer">Workday</a>.',
+		citations: ["India Leave Policy"],
+	},
+	{
+		id: "designation-reimbursement",
+		keywords: [
+			"designation reimbursement",
+			"designation reimbursment",
+			"designation request",
+			"designation",
+		],
+		answer:
+			"Employees with more than six months of tenure are eligible for designation reimbursement and can raise a request in Workday.",
+		answerHtml:
+			'Employees with <strong>more than six months of tenure</strong> are eligible for designation reimbursement. Raise a designation request in <a class="inline-action-link" href="https://www.myworkday.com/russellinvestments/" target="_blank" rel="noopener noreferrer">Workday</a>.<br><br><strong>Would you like step-by-step guidance?</strong><br>Visit <a class="inline-action-link" href="https://www.myworkday.com/russellinvestments/" target="_blank" rel="noopener noreferrer">Workday Central</a> to learn how to raise the request.',
+		citations: ["Designation Reimbursement Policy"],
+	},
+	{
 		id: "parental",
 		keywords: [
 			"parental",
@@ -152,11 +184,19 @@ const workspace = document.querySelector(".workspace");
 const historyToggle = document.querySelector("#historyToggle");
 const openAskRiaButton = document.querySelector("#openAskRia");
 const closeAskRiaButton = document.querySelector("#closeAskRia");
+const openInsightsButton = document.querySelector("#openInsights");
+const askRiaWidget = document.querySelector("#askRiaWidget");
+const closeAskRiaWidgetButton = document.querySelector("#closeAskRiaWidget");
+const expandAskRiaButton = document.querySelector("#expandAskRia");
+const widgetChatForm = document.querySelector("#widgetChatForm");
+const widgetQuestionInput = document.querySelector("#widgetQuestionInput");
+const widgetThread = document.querySelector("#widgetThread");
 const intranetHome = document.querySelector("#intranetHome");
 const appFrame = document.querySelector(".app-frame");
 
 const activeDocumentId = "parental-leave";
 let dashboardAssistantCollapsed = false;
+let currentAppMode = null;
 let adminCharts = [];
 let reportInsightChart = null;
 const dashboardFilters = {
@@ -670,6 +710,14 @@ function escapeHtml(value) {
 	});
 }
 
+function formatAnswer(data) {
+	if (data.answerHtml) return data.answerHtml;
+	return escapeHtml(data.answer).replace(
+		"email the HR Service Centre for a confirmed answer",
+		'<a class="inline-action-link" href="mailto:HRSVC@russellinvestments.com">email the HR Service Centre for a confirmed answer</a>',
+	);
+}
+
 function findPolicy(question) {
 	const normalized = question.toLowerCase();
 	let bestPolicy = null;
@@ -758,7 +806,7 @@ function renderAnswer(policy) {
 		.join("");
 
 	answer.innerHTML = `
-    <p>${escapeHtml(data.answer)}</p>
+    <p>${formatAnswer(data)}</p>
     ${steps}
     <div class="citations" aria-label="Citations">${citations}</div>
     <p class="source-note">${isFallback ? "Needs verification" : "Answered from mock vector document search"}</p>
@@ -2473,29 +2521,89 @@ document.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-	if (event.key === "Escape") {
-		setProfileMenu(false);
-		profileButton.focus();
+	if (event.key !== "Escape") return;
+	if (!askRiaWidget.hidden) {
+		setChatWidgetOpen(false);
+		return;
 	}
+	setProfileMenu(false);
+	if (currentAppMode) profileButton.focus();
 });
 
-function setAskRiaOpen(open) {
-	document.body.classList.toggle("askria-open", open);
-	intranetHome.setAttribute("aria-hidden", String(open));
-	appFrame.setAttribute("aria-hidden", String(!open));
+function setChatWidgetOpen(open) {
+	askRiaWidget.hidden = !open;
+	document.body.classList.toggle("chat-widget-open", open);
+	openAskRiaButton.setAttribute("aria-expanded", String(open));
 	if (open) {
-		window.scrollTo({ top: 0, behavior: "instant" });
-		closeAskRiaButton.focus();
+		widgetQuestionInput.focus();
 	} else {
-		closeActiveModal();
-		setProfileMenu(false);
-		window.scrollTo({ top: 0, behavior: "instant" });
 		openAskRiaButton.focus();
 	}
 }
 
-openAskRiaButton.addEventListener("click", () => setAskRiaOpen(true));
-closeAskRiaButton.addEventListener("click", () => setAskRiaOpen(false));
+function askWidgetQuestion(question) {
+	const trimmed = question.trim();
+	if (!trimmed) return;
+	const policy = findPolicy(trimmed);
+	const data = policy || fallback;
+	const citation = data.citations[0];
+	widgetThread.insertAdjacentHTML(
+		"beforeend",
+		`<article class="widget-message user"><p>${escapeHtml(trimmed)}</p></article>`,
+	);
+	widgetThread.insertAdjacentHTML(
+		"beforeend",
+		`<article class="widget-message assistant"><p>${formatAnswer(data)}</p><span class="widget-citation">${escapeHtml(citation)}</span></article>`,
+	);
+	widgetQuestionInput.value = "";
+	widgetThread.scrollTop = widgetThread.scrollHeight;
+}
+
+function setAppMode(mode) {
+	const previousMode = currentAppMode;
+	const opening = mode === "askria" || mode === "insights";
+	currentAppMode = opening ? mode : null;
+	document.body.classList.toggle("askria-open", mode === "askria");
+	document.body.classList.toggle("insights-open", mode === "insights");
+	intranetHome.setAttribute("aria-hidden", String(opening));
+	appFrame.setAttribute("aria-hidden", String(!opening));
+
+	if (opening) {
+		setChatWidgetOpen(false);
+		showTab(mode === "insights" ? "dashboards" : "chat");
+		window.scrollTo({ top: 0, behavior: "instant" });
+		closeAskRiaButton.focus();
+		return;
+	}
+
+	closeActiveModal();
+	setProfileMenu(false);
+	window.scrollTo({ top: 0, behavior: "instant" });
+	if (mode === null) {
+		(previousMode === "insights" ? openInsightsButton : openAskRiaButton).focus();
+	}
+}
+
+openAskRiaButton.addEventListener("click", () => setChatWidgetOpen(true));
+closeAskRiaWidgetButton.addEventListener("click", () => setChatWidgetOpen(false));
+expandAskRiaButton.addEventListener("click", () => setAppMode("askria"));
+openInsightsButton.addEventListener("click", () => setAppMode("insights"));
+closeAskRiaButton.addEventListener("click", () => setAppMode(null));
+
+widgetChatForm.addEventListener("submit", (event) => {
+	event.preventDefault();
+	askWidgetQuestion(widgetQuestionInput.value);
+});
+
+askRiaWidget.querySelectorAll("[data-widget-question]").forEach((button) => {
+	button.addEventListener("click", () => askWidgetQuestion(button.dataset.widgetQuestion));
+});
+
+widgetThread.addEventListener("click", (event) => {
+	if (!event.target.closest("[data-open-leave-policy]")) return;
+	setAppMode("insights");
+	showTab("policies");
+});
 
 const initialTab = new URLSearchParams(window.location.search).get("tab");
 showTab(

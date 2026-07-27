@@ -69,6 +69,7 @@
             <button type="button" aria-label="Microsoft tools"><i class="fa-brands fa-microsoft"></i></button>
             <button type="button" aria-label="Organisation"><i class="fa-solid fa-sitemap"></i></button>
             <button type="button" aria-label="Compensation"><i class="fa-solid fa-dollar-sign"></i></button>
+            <button class="insights-launcher" id="openInsights" type="button" aria-label="Open Insights" data-tooltip="Insights"><i class="fa-solid fa-chart-pie"></i></button>
           </div>
         </section>
 
@@ -103,10 +104,40 @@
         </section>
       </main>
 
-      <button class="askria-launcher" id="openAskRia" type="button" aria-label="Open AskRIA">
+      <button class="askria-launcher" id="openAskRia" type="button" aria-label="Open AskRIA chat" aria-expanded="false">
         <span class="askria-launcher-mark">AskRIA</span>
         <span class="askria-launcher-label">AskRIA</span>
       </button>
+
+      <section class="askria-widget" id="askRiaWidget" aria-label="AskRIA chat" hidden>
+        <header>
+          <div class="widget-brand">
+            <span>RIA</span>
+            <div><strong>AskRIA</strong><small>Policy assistant</small></div>
+          </div>
+          <div class="widget-actions">
+            <button id="expandAskRia" type="button" aria-label="Open AskRIA full screen" title="Full screen">
+              <i class="fa-solid fa-expand" aria-hidden="true"></i>
+            </button>
+            <button id="closeAskRiaWidget" type="button" aria-label="Close AskRIA chat">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+        </header>
+        <div class="widget-thread" id="widgetThread" aria-live="polite">
+          <article class="widget-message assistant">
+            <p>Hi Priya, how can I help you today?</p>
+          </article>
+          <div class="widget-prompts">
+            <button type="button" data-widget-question="Summarize the leave policy">Leave policy</button>
+            <button type="button" data-widget-question="Am I eligible for designation reimbursement?">Designation reimbursement</button>
+          </div>
+        </div>
+        <form class="widget-composer" id="widgetChatForm">
+          <input id="widgetQuestionInput" type="text" autocomplete="off" placeholder="Ask AskRIA..." aria-label="Ask AskRIA" />
+          <button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        </form>
+      </section>
     </div>
 
     <main class="app-frame" aria-label="AskRIA mockup" aria-hidden="true">
