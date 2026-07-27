@@ -150,6 +150,10 @@ const profileMenu = document.querySelector("#profileMenu");
 const chatPanel = document.querySelector(".chat");
 const workspace = document.querySelector(".workspace");
 const historyToggle = document.querySelector("#historyToggle");
+const openAskRiaButton = document.querySelector("#openAskRia");
+const closeAskRiaButton = document.querySelector("#closeAskRia");
+const intranetHome = document.querySelector("#intranetHome");
+const appFrame = document.querySelector(".app-frame");
 
 const activeDocumentId = "parental-leave";
 let dashboardAssistantCollapsed = false;
@@ -344,40 +348,48 @@ const adminUsers = [
 		lastLogin: "Today, 10:42",
 	},
 	{
-		id: "u-amrita",
-		name: "Amrita Shah",
-		email: "amrita.shah@russellinvestments.com",
+		id: "u-rakshit",
+		name: "Rakshit Negi",
+		email: "rakshit.negi@russellinvestments.com",
+		role: "Admin",
+		status: "Enabled",
+		lastLogin: "Today, 09:55",
+	},
+	{
+		id: "u-caroline",
+		name: "Caroline Pipes",
+		email: "caroline.pipes@russellinvestments.com",
 		role: "HR",
 		status: "Enabled",
 		lastLogin: "Today, 09:18",
 	},
 	{
-		id: "u-rahul",
-		name: "Rahul Menon",
-		email: "rahul.menon@russellinvestments.com",
+		id: "u-scott",
+		name: "Scott Novotny",
+		email: "scott.novotny@russellinvestments.com",
 		role: "Manager",
 		status: "Enabled",
 		lastLogin: "Yesterday",
 	},
 	{
-		id: "u-vikram",
-		name: "Vikram Rao",
-		email: "vikram.rao@russellinvestments.com",
+		id: "u-jenny",
+		name: "Jenny Proctor",
+		email: "jenny.proctor@russellinvestments.com",
 		role: "Executive",
-		status: "Disabled",
-		lastLogin: "Jun 12",
+		status: "Enabled",
+		lastLogin: "Jul 25",
 	},
 ];
 
 const conversationLogs = [
 	{
 		id: "c-1048",
-		question: "How do I report a POSH incident?",
+		question: "How do I report an incident?",
 		role: "Employee",
 		status: "Escalated",
 		confidence: "Medium",
-		route: "indiaposh@russellinvestments.com",
-		source: "POSH escalation workflow",
+		route: "ERIndia@russellinvestments.com",
+		source: "Employee Relations escalation workflow",
 		time: "11:32",
 	},
 	{
@@ -437,7 +449,7 @@ const adminServices = [
 	{
 		name: "Email escalation",
 		state: "Healthy",
-		detail: "HR and POSH routing online",
+		detail: "HR and Employee Relations routing online",
 	},
 ];
 
@@ -468,8 +480,8 @@ const feedbackItems = [
 const escalationItems = [
 	{
 		id: "e-118",
-		type: "POSH",
-		route: "indiaposh@russellinvestments.com",
+		type: "Employee Relations",
+		route: "ERIndia@russellinvestments.com",
 		status: "Routed",
 		detail: "Sensitive incident text hidden",
 	},
@@ -605,6 +617,46 @@ const documents = [
 	},
 ];
 
+const policyCategories = [
+	{
+		id: "benefits",
+		name: "Benefits",
+		icon: "fa-heart-pulse",
+		description: "Leave, wellbeing, insurance and employee support",
+	},
+	{
+		id: "learning-development",
+		name: "Learning and Development",
+		icon: "fa-graduation-cap",
+		description: "Learning, performance and career growth",
+	},
+	{
+		id: "conduct-regulatory",
+		name: "Conduct and Regulatory",
+		icon: "fa-scale-balanced",
+		description: "Workplace standards, ethics and compliance",
+	},
+	{
+		id: "payroll-compensation",
+		name: "Payroll and Compensation",
+		icon: "fa-wallet",
+		description: "Pay, reimbursements and compensation guidance",
+	},
+];
+
+const documentPolicyCategories = {
+	"parental-leave": "benefits",
+	"expense-policy": "payroll-compensation",
+	"travel-policy": "conduct-regulatory",
+	"new-joiner": "learning-development",
+	conduct: "conduct-regulatory",
+	"performance-guidelines": "learning-development",
+	"career-mobility": "learning-development",
+};
+
+let activePolicyCategory = "all";
+let policySearchQuery = "";
+
 function escapeHtml(value) {
 	return value.replace(/[&<>"']/g, (char) => {
 		const entities = {
@@ -660,7 +712,11 @@ function prepareChatForQuestion() {
 	document.querySelector(".app-frame").classList.remove("page-scroll-frame");
 	chatPanel.classList.remove("admin-mode", "utility-mode");
 	workspace.classList.remove("admin-workspace");
-	if (chatStream.querySelector(".tab-panel, .sources-screen, .admin-screen")) {
+	if (
+		chatStream.querySelector(
+			".tab-panel, .sources-screen, .policies-screen, .admin-screen",
+		)
+	) {
 		chatStream.innerHTML = "";
 	}
 	clearEmptyState();
@@ -810,6 +866,11 @@ function showTab(tab) {
 		return;
 	}
 
+	if (tab === "policies") {
+		renderPolicies();
+		return;
+	}
+
 	if (tab === "sources") {
 		renderSourceFolders();
 	}
@@ -947,6 +1008,249 @@ function renderSourcePolicy(document) {
       <button type="button" data-preview-source="${escapeHtml(document.id)}">Preview</button>
     </article>
   `;
+}
+
+function getPolicyCategoryId(document) {
+	return document.policyCategory || documentPolicyCategories[document.id] || "conduct-regulatory";
+}
+
+function getPoliciesForView() {
+	const normalizedQuery = policySearchQuery.trim().toLowerCase();
+	return documents.filter((document) => {
+		const matchesCategory =
+			activePolicyCategory === "all" ||
+			getPolicyCategoryId(document) === activePolicyCategory;
+		const matchesSearch =
+			!normalizedQuery ||
+			[document.title, document.owner, document.fileName]
+				.join(" ")
+				.toLowerCase()
+				.includes(normalizedQuery);
+		return matchesCategory && matchesSearch;
+	});
+}
+
+function renderPolicies(categoryId = activePolicyCategory) {
+	activePolicyCategory = categoryId;
+	const visiblePolicies = getPoliciesForView();
+	const selectedCategory = policyCategories.find(
+		(category) => category.id === activePolicyCategory,
+	);
+	const viewTitle = selectedCategory ? selectedCategory.name : "All policies";
+
+	chatStream.innerHTML = `
+    <section class="policies-screen" aria-label="Policy management">
+      <div class="policies-hero">
+        <div>
+          <span>Policy centre</span>
+          <h1>Policies, clearly organised.</h1>
+          <p>Upload, categorise and review the policies employees rely on for trusted answers.</p>
+        </div>
+        <button class="policy-upload-button" type="button" id="uploadPolicyButton">
+          <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+          Upload policy
+        </button>
+      </div>
+
+      <div class="policy-category-grid" aria-label="Policy categories">
+        ${policyCategories
+			.map((category) => {
+				const count = documents.filter(
+					(document) => getPolicyCategoryId(document) === category.id,
+				).length;
+				return `
+              <button class="policy-category-card ${activePolicyCategory === category.id ? "active" : ""}" type="button" data-policy-category="${category.id}">
+                <span class="policy-category-icon"><i class="fa-solid ${category.icon}" aria-hidden="true"></i></span>
+                <strong>${escapeHtml(category.name)}</strong>
+                <small>${escapeHtml(category.description)}</small>
+                <em>${count} ${count === 1 ? "policy" : "policies"}</em>
+              </button>
+            `;
+			})
+			.join("")}
+      </div>
+
+      <div class="policy-toolbar">
+        <button class="policy-all-filter ${activePolicyCategory === "all" ? "active" : ""}" type="button" data-policy-category="all">
+          All policies <span>${documents.length}</span>
+        </button>
+        <label class="policy-search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="policySearch" type="search" value="${escapeHtml(policySearchQuery)}" placeholder="Search policy name, owner or file..." aria-label="Search policies" />
+        </label>
+      </div>
+
+      <section class="policy-list-panel" aria-live="polite">
+        <div class="policy-list-head">
+          <div>
+            <span>Library</span>
+            <h2>${escapeHtml(viewTitle)}</h2>
+          </div>
+          <small id="policyResultCount">${visiblePolicies.length} ${visiblePolicies.length === 1 ? "document" : "documents"}</small>
+        </div>
+        <div class="policy-library-list">
+          ${renderPolicyLibraryRows(visiblePolicies)}
+        </div>
+      </section>
+    </section>
+  `;
+
+	chatStream.querySelectorAll("[data-policy-category]").forEach((button) => {
+		button.addEventListener("click", () => {
+			policySearchQuery = "";
+			renderPolicies(button.dataset.policyCategory);
+		});
+	});
+
+	chatStream.querySelector("#uploadPolicyButton").addEventListener("click", openPolicyUploadDialog);
+	chatStream.querySelector("#policySearch").addEventListener("input", (event) => {
+		policySearchQuery = event.target.value;
+		const policies = getPoliciesForView();
+		chatStream.querySelector(".policy-library-list").innerHTML = renderPolicyLibraryRows(policies);
+		const resultCount = chatStream.querySelector("#policyResultCount");
+		resultCount.textContent = `${policies.length} ${policies.length === 1 ? "document" : "documents"}`;
+		bindPolicyPreviewButtons();
+	});
+	bindPolicyPreviewButtons();
+}
+
+function renderPolicyLibraryRows(policyDocuments) {
+	if (!policyDocuments.length) {
+		return `
+      <div class="policy-empty-state">
+        <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+        <strong>No policies found</strong>
+        <p>Try another search or upload a policy to this category.</p>
+      </div>
+    `;
+	}
+
+	return policyDocuments
+		.map((document) => {
+			const category = policyCategories.find(
+				(item) => item.id === getPolicyCategoryId(document),
+			);
+			return `
+        <article class="policy-library-row">
+          <span class="policy-type">${escapeHtml(document.fileType)}</span>
+          <div class="policy-library-copy">
+            <h3>${escapeHtml(document.title)}</h3>
+            <p>${escapeHtml(category?.name || "Policy")} · ${escapeHtml(document.owner)}</p>
+          </div>
+          <div class="policy-library-status">
+            <span class="${document.status === "Published" ? "published" : "processing"}">${escapeHtml(document.status)}</span>
+            <small>Updated ${escapeHtml(document.updated)}</small>
+          </div>
+          <button type="button" data-policy-preview="${escapeHtml(document.id)}">View policy</button>
+        </article>
+      `;
+		})
+		.join("");
+}
+
+function bindPolicyPreviewButtons() {
+	chatStream.querySelectorAll("[data-policy-preview]").forEach((button) => {
+		button.addEventListener("click", () => {
+			openDocumentPreview(
+				documents.find((document) => document.id === button.dataset.policyPreview),
+			);
+		});
+	});
+}
+
+function openPolicyUploadDialog() {
+	closeActiveModal();
+	const modal = window.document.createElement("section");
+	modal.className = "modal-backdrop";
+	modal.innerHTML = `
+    <div class="document-modal policy-upload-modal" role="dialog" aria-modal="true" aria-labelledby="uploadPolicyTitle">
+      <header>
+        <div>
+          <span>Add to policy centre</span>
+          <h2 id="uploadPolicyTitle">Upload a policy</h2>
+        </div>
+        <button type="button" data-modal-close aria-label="Close upload dialog">Close</button>
+      </header>
+      <form class="policy-upload-form" id="policyUploadForm">
+        <label class="policy-file-drop">
+          <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
+          <strong>Select a policy document</strong>
+          <span>PDF, DOC or DOCX</span>
+          <input id="policyFile" type="file" accept=".pdf,.doc,.docx" required />
+        </label>
+        <div class="policy-upload-fields">
+          <label>
+            <span>Policy title</span>
+            <input id="policyTitle" type="text" placeholder="e.g. Medical Benefits Policy" required />
+          </label>
+          <label>
+            <span>Category</span>
+            <select id="policyCategory" required>
+              ${policyCategories.map((category) => `<option value="${category.id}">${escapeHtml(category.name)}</option>`).join("")}
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Policy owner</span>
+          <input id="policyOwner" type="text" value="People Operations" required />
+        </label>
+        <div class="incident-actions">
+          <button type="button" data-modal-close>Cancel</button>
+          <button type="submit">Upload policy</button>
+        </div>
+      </form>
+    </div>
+  `;
+	window.document.body.append(modal);
+
+	const uploadForm = modal.querySelector("#policyUploadForm");
+	const fileInput = modal.querySelector("#policyFile");
+	const titleInput = modal.querySelector("#policyTitle");
+	fileInput.focus();
+
+	fileInput.addEventListener("change", () => {
+		const file = fileInput.files[0];
+		if (!file || titleInput.value.trim()) return;
+		titleInput.value = file.name
+			.replace(/\.[^.]+$/, "")
+			.replace(/[-_]+/g, " ")
+			.replace(/\b\w/g, (letter) => letter.toUpperCase());
+	});
+
+	modal.addEventListener("click", (event) => {
+		if (event.target === modal || event.target.closest("[data-modal-close]")) modal.remove();
+	});
+
+	uploadForm.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const file = fileInput.files[0];
+		if (!file) return;
+		const categoryId = modal.querySelector("#policyCategory").value;
+		const fileExtension = file.name.split(".").pop()?.toUpperCase() || "FILE";
+		const size = file.size >= 1024 * 1024
+			? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+			: `${Math.max(1, Math.round(file.size / 1024))} KB`;
+		const title = titleInput.value.trim();
+		documents.unshift({
+			id: `uploaded-${Date.now()}`,
+			title,
+			owner: modal.querySelector("#policyOwner").value.trim(),
+			category: policyCategories.find((category) => category.id === categoryId).name,
+			policyCategory: categoryId,
+			status: "Processing",
+			updated: new Date().toISOString().slice(0, 10),
+			fileName: file.name,
+			fileType: fileExtension,
+			size,
+			freshness: "Current",
+			summary: "Newly uploaded policy document awaiting indexing and publication.",
+			content: `${title} has been uploaded successfully. Its contents will be available after indexing is complete.`,
+		});
+		activePolicyCategory = categoryId;
+		policySearchQuery = "";
+		modal.remove();
+		renderPolicies(categoryId);
+	});
 }
 
 function renderDashboards() {
@@ -1249,7 +1553,7 @@ function renderAdminUser(user) {
         ${adminRoles.map((role) => `<option value="${role}" ${role === user.role ? "selected" : ""}>${role}</option>`).join("")}
       </select>
       <span class="status ${user.status.toLowerCase()}">${escapeHtml(user.status)}</span>
-      <small>${escapeHtml(user.lastLogin)}</small>
+      <small class="last-login">Last login · ${escapeHtml(user.lastLogin)}</small>
       <button type="button" data-admin-action="toggle-user" data-id="${escapeHtml(user.id)}">
         ${user.status === "Enabled" ? "Disable" : "Enable"}
       </button>
@@ -2029,45 +2333,45 @@ function closeActiveModal() {
 	if (existing) existing.remove();
 }
 
-function openPoshIncidentDialog() {
+function openIncidentDialog() {
 	closeActiveModal();
 
 	const modal = window.document.createElement("section");
 	modal.className = "modal-backdrop";
 	modal.innerHTML = `
-    <div class="document-modal incident-modal" role="dialog" aria-modal="true" aria-labelledby="poshIncidentTitle">
+    <div class="document-modal incident-modal" role="dialog" aria-modal="true" aria-labelledby="incidentReportTitle">
       <header>
         <div>
           <span>Confidential report</span>
-          <h2 id="poshIncidentTitle">Report POSH incident</h2>
+          <h2 id="incidentReportTitle">Report an Incident</h2>
         </div>
         <button type="button" data-modal-close aria-label="Close incident report">Close</button>
       </header>
-      <form class="incident-form" id="poshIncidentForm">
+      <form class="incident-form" id="incidentReportForm">
         <p>
-          Share only what you are comfortable documenting right now. This report will be routed to the POSH contact shown below.
+          Share only what you are comfortable documenting right now. This report will be routed confidentially to Employee Relations.
         </p>
         <label>
           <span>Incident narrative</span>
           <textarea
-            id="poshIncidentNarrative"
+            id="incidentNarrative"
             required
             rows="8"
             placeholder="Describe what happened, when it happened, who was involved, and any immediate support needed."
           ></textarea>
         </label>
-        <p class="incident-routing">Route: Indiaposh@russellinvestments.com</p>
+        <p class="incident-routing"><strong>Employee Relations</strong><br />ERIndia@russellinvestments.com</p>
         <div class="incident-actions">
           <button type="button" data-modal-close>Cancel</button>
-          <button type="submit">Send</button>
+          <button type="submit">Send securely</button>
         </div>
       </form>
     </div>
   `;
 
 	window.document.body.append(modal);
-	const form = modal.querySelector("#poshIncidentForm");
-	const textarea = modal.querySelector("#poshIncidentNarrative");
+	const form = modal.querySelector("#incidentReportForm");
+	const textarea = modal.querySelector("#incidentNarrative");
 	textarea.focus();
 
 	modal.addEventListener("click", (event) => {
@@ -2086,8 +2390,8 @@ function openPoshIncidentDialog() {
 		modal.querySelector(".incident-modal").innerHTML = `
       <div class="incident-confirmation" role="status">
         <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-        <h2>Email sent to Indiaposh@russellinvestments.com</h2>
-        <p>Your report has been routed to the POSH contact. If there is any immediate safety concern, contact local emergency support or your HR partner directly.</p>
+        <h2>Sent to Employee Relations</h2>
+        <p>Your report has been routed confidentially to ERIndia@russellinvestments.com. If there is any immediate safety concern, contact local emergency support or your HR partner directly.</p>
         <button type="button" data-modal-close>Close</button>
       </div>
     `;
@@ -2119,7 +2423,7 @@ document.querySelectorAll("[data-new-chat]").forEach((button) => {
 
 document
 	.querySelector(".incident-action")
-	.addEventListener("click", openPoshIncidentDialog);
+	.addEventListener("click", openIncidentDialog);
 
 historyToggle.addEventListener("click", () => {
 	const collapsed = chatPanel.classList.toggle("history-collapsed");
@@ -2175,9 +2479,27 @@ document.addEventListener("keydown", (event) => {
 	}
 });
 
+function setAskRiaOpen(open) {
+	document.body.classList.toggle("askria-open", open);
+	intranetHome.setAttribute("aria-hidden", String(open));
+	appFrame.setAttribute("aria-hidden", String(!open));
+	if (open) {
+		window.scrollTo({ top: 0, behavior: "instant" });
+		closeAskRiaButton.focus();
+	} else {
+		closeActiveModal();
+		setProfileMenu(false);
+		window.scrollTo({ top: 0, behavior: "instant" });
+		openAskRiaButton.focus();
+	}
+}
+
+openAskRiaButton.addEventListener("click", () => setAskRiaOpen(true));
+closeAskRiaButton.addEventListener("click", () => setAskRiaOpen(false));
+
 const initialTab = new URLSearchParams(window.location.search).get("tab");
 showTab(
-	["chat", "sources", "admin", "dashboards"].includes(initialTab)
+	["chat", "sources", "admin", "dashboards", "policies"].includes(initialTab)
 		? initialTab
 		: "chat",
 );

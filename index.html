@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AskRIA Chat Mockup</title>
+    <title>Russell Investments | Home</title>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -11,7 +11,105 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="app-frame" aria-label="AskRIA mockup">
+    <div class="intranet-home" id="intranetHome">
+      <div class="intranet-utility">
+        <button type="button" aria-label="Open Microsoft 365 apps">
+          <i class="fa-solid fa-grip" aria-hidden="true"></i>
+        </button>
+        <div class="intranet-utility-actions">
+          <button type="button" aria-label="Settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+          <button type="button" aria-label="Help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button>
+          <span>Gadkari, Priya</span>
+          <span class="intranet-avatar">PG</span>
+        </div>
+      </div>
+
+      <header class="intranet-header">
+        <div class="intranet-nav-shell">
+          <a class="intranet-brand" href="#" aria-label="Russell Investments intranet home">
+            <img src="assets/russell-investments-logo.svg" alt="Russell Investments" />
+          </a>
+          <nav class="intranet-nav" aria-label="Intranet navigation">
+            <button type="button"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i> Associate<br />Information <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            <button type="button">Business<br />Units <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            <button type="button">Business<br />Support <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            <button type="button">About <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            <button type="button">My<br />Tools <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+          </nav>
+          <button class="intranet-search-button" type="button" aria-label="Search the intranet">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="intranet-content">
+        <section class="intranet-hero" aria-label="Featured company news">
+          <div class="intranet-hero-shell">
+            <article class="intranet-story">
+              <span class="story-kicker">Associate news</span>
+              <h1><span aria-hidden="true">🎉</span> We begin an exciting new chapter!</h1>
+              <p>We announced today our new long-term ownership by B Capital, a growth investment firm, and CalPERS, one of the world’s leading pension investors.</p>
+              <small>7/9/2026 at 7:22 PM <b>|</b> Associate News <b>|</b> <i class="fa-regular fa-comment" aria-hidden="true"></i> 10 <i class="fa-solid fa-heart" aria-hidden="true"></i></small>
+            </article>
+            <article class="intranet-news-card" aria-label="Russell Investments ownership announcement">
+              <span>News</span>
+              <strong>Russell<br />Investments<br />announces new<br />long-term owners</strong>
+              <div class="news-card-mark">Russell Investments</div>
+            </article>
+          </div>
+          <div class="intranet-quick-links" aria-label="Quick links">
+            <button type="button" aria-label="Analytics"><i class="fa-solid fa-chart-column"></i></button>
+            <button type="button" aria-label="Sustainability"><i class="fa-solid fa-solar-panel"></i></button>
+            <button type="button" aria-label="Artificial intelligence"><i class="fa-solid fa-microchip"></i></button>
+            <button type="button" aria-label="Markets"><i class="fa-solid fa-arrow-trend-up"></i></button>
+            <button type="button" aria-label="Time away"><i class="fa-solid fa-umbrella-beach"></i></button>
+            <button type="button" aria-label="Cloud tools"><i class="fa-solid fa-cloud"></i></button>
+            <button type="button" aria-label="Documents"><i class="fa-regular fa-folder-open"></i></button>
+            <button type="button" aria-label="Wellbeing"><i class="fa-solid fa-bicycle"></i></button>
+            <button type="button" aria-label="Microsoft tools"><i class="fa-brands fa-microsoft"></i></button>
+            <button type="button" aria-label="Organisation"><i class="fa-solid fa-sitemap"></i></button>
+            <button type="button" aria-label="Compensation"><i class="fa-solid fa-dollar-sign"></i></button>
+          </div>
+        </section>
+
+        <section class="intranet-grid" aria-label="Intranet resources">
+          <div class="intranet-column">
+            <article class="intranet-tile story-share">
+              <span>Got a story or content to share for our intranet?</span>
+              <a href="#">Click here to access our Intranet Intake Form to get your story started!</a>
+            </article>
+            <article class="intranet-tile">
+              <h2>Top stories</h2>
+              <div class="top-story"><span class="story-thumbnail">90</span><div><strong>90 Years, Told by the People</strong><small>Celebrating our shared history and future.</small></div></div>
+            </article>
+          </div>
+          <div class="intranet-column">
+            <article class="intranet-tile">
+              <h2>Photo of the week</h2>
+              <div class="photo-week"><div class="photo-note">What is the best<br />piece out of the<br />brownie pan?</div><p><b>❓ Intern Question of the Day:</b><br />What’s Your Vote? 🤓</p></div>
+              <small class="tile-meta">7/1/2026 at 11:18 PM | New York | <i class="fa-solid fa-comment"></i> 3 <i class="fa-solid fa-heart"></i></small>
+            </article>
+          </div>
+          <div class="intranet-column">
+            <article class="intranet-tile directory-tile">
+              <h2>Company directory</h2>
+              <label><input type="search" placeholder="Search..." aria-label="Search company directory" /><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></label>
+            </article>
+            <article class="intranet-tile">
+              <h2>Without boundaries</h2>
+              <div class="podcast-row"><span><i class="fa-solid fa-podcast"></i></span><p><b>Episode 11 | David Foley</b><br />Investing in the next generation</p></div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <button class="askria-launcher" id="openAskRia" type="button" aria-label="Open AskRIA">
+        <span class="askria-launcher-mark">AskRIA</span>
+        <span class="askria-launcher-label">AskRIA</span>
+      </button>
+    </div>
+
+    <main class="app-frame" aria-label="AskRIA mockup" aria-hidden="true">
       <header class="app-bar">
         <a class="brand" href="#" aria-label="RIA by Russell Investments home">
           <div style="display: flex; align-items: center; gap: 24px">
@@ -27,31 +125,37 @@
 
         <nav class="top-nav" aria-label="Primary navigation">
           <button class="active" type="button" data-tab="chat">AskRIA</button>
-          <button type="button" data-tab="sources">Sources</button>
           <button type="button" data-tab="dashboards">Dashboards</button>
+          <button type="button" data-tab="policies">Policies</button>
           <button type="button" data-tab="admin">Admin</button>
         </nav>
 
-        <div class="profile-switcher">
-          <button
-            class="profile"
-            id="profileButton"
-            type="button"
-            aria-label="Open profile menu"
-            aria-haspopup="true"
-            aria-expanded="false"
-          ></button>
-          <div
-            class="profile-menu"
-            id="profileMenu"
-            role="menu"
-            aria-label="Profile menu"
-            hidden
-          >
-            <p>Priya Gadkari</p>
-            <span>pgadkari@russellinvestments.com</span>
-            <button type="button" role="menuitem">Switch profile</button>
-            <button type="button" role="menuitem">Logout</button>
+        <div class="app-actions">
+          <button class="close-askria" id="closeAskRia" type="button" aria-label="Return to intranet home">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+          </button>
+          <div class="profile-switcher">
+            <button
+              class="profile"
+              id="profileButton"
+              type="button"
+              aria-label="Open profile menu"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >PG</button>
+            <div
+              class="profile-menu"
+              id="profileMenu"
+              role="menu"
+              aria-label="Profile menu"
+              hidden
+            >
+              <p>Priya Gadkari</p>
+              <span>pgadkari@russellinvestments.com</span>
+              <button type="button" role="menuitem">Switch profile</button>
+              <button type="button" role="menuitem">Logout</button>
+            </div>
           </div>
         </div>
       </header>
@@ -131,7 +235,7 @@
               Onboarding
             </button>
             <button class="incident-action" type="button">
-              Report POSH Incident
+              Report an Incident
             </button>
           </aside>
 
